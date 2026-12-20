@@ -11,6 +11,10 @@
  * isolated world (postMessage, nonce-tagged) and the file download is
  * suppressed. Everything is restored on disarm.
  *
+ * Others do open an address, only not through a link: location, window.open, a
+ * form, a hidden iframe. Those are stopped before they leave the page, and the
+ * address is handed over for the extension to fetch.
+ *
  * Runs in the page's JavaScript world (chrome.scripting world: 'MAIN'), so it
  * must be self-contained: no imports that webpack would turn into shared
  * chunks, and nothing the page could abuse — the hooks are only live while
@@ -21,6 +25,10 @@
   const w = window as unknown as Record<string, unknown>;
   if (w[FLAG]) return;
   w[FLAG] = true;
+
+  // Not window.origin, which a page may redefine. A sandboxed page has none to
+  // name ('null'): there the nonce alone tells the messages apart.
+  const pageOrigin = location.origin === 'null' ? null : location.origin;
 
   // Mirrors MAX_FETCH_SIZE from ../constants; the MAIN world can't import
   const MAX_BYTES = 10 * 1024 * 1024;
@@ -70,7 +78,7 @@
   // and the background re-checks them with looksLikeTorrentBuffer before the
   // daemon is handed anything.
   const post = (payload: Record<string, unknown>) => {
-    window.postMessage({ __tecCapture: true, nonce: armedNonce, ...payload }, '*');
+    window.postMessage({ __tecCapture: true, nonce: armedNonce, ...payload }, pageOrigin ?? '*');
   };
 
   const hookedCreateObjectURL = ((obj: Blob | MediaSource) => {
@@ -88,32 +96,40 @@
     return origRevokeObjectURL(url);
   }) as typeof URL.revokeObjectURL;
 
-  const isTorrentAnchor = (a: HTMLAnchorElement): Blob | null => {
-    const href = a.getAttribute('href') || '';
-    if (!href.startsWith('blob:')) return null;
-    const blob = blobs.get(href);
-    if (!blob) return null;
-    const name = a.getAttribute('download') || '';
-    if (/\.torrent$/i.test(name) || /bittorrent/i.test(blob.type)) return blob;
-    return null;
+  const fromDataUrl = (url: string): Blob | null => {
+    const match = /^data:([^,]*?)(;base64)?,(.*)$/is.exec(url);
+    if (!match || match[3].length > MAX_BYTES * 1.4) return null;
+    try {
+      const text = match[2] ? atob(decodeURIComponent(match[3])) : decodeURIComponent(match[3]);
+      return new Blob([Uint8Array.from(text, (char) => char.charCodeAt(0))], { type: match[1] });
+    } catch {
+      return null;
+    }
   };
 
+  /** The file behind an address the page made up; its bytes say what it is */
+  const fileAt = (href: string): Blob | null =>
+    href.startsWith('blob:') ? (blobs.get(href) ?? null) : fromDataUrl(href);
+
   let capturing = false;
-  const capture = async (a: HTMLAnchorElement, blob: Blob) => {
+  const capture = async (blob: Blob, name: string, proceed: () => void) => {
     if (capturing) return;
     capturing = true;
     try {
       const bytes = new Uint8Array(await blob.arrayBuffer());
       if (!looksLikeTorrent(bytes)) {
-        // Not a torrent after all: let the page's download proceed
-        post({ type: 'notTorrent' });
-        origAnchorClick.call(a);
+        // Not a torrent after all: let the page's download proceed. It ends the
+        // wait only if it claimed to be one; a page can save something else too
+        if (name.toLowerCase().endsWith('.torrent') || blob.type.includes('bittorrent')) {
+          post({ type: 'notTorrent' });
+        }
+        proceed();
         return;
       }
       post({
         type: 'captured',
         base64: toBase64(bytes),
-        name: a.getAttribute('download') || '',
+        name,
         mime: blob.type || 'application/x-bittorrent',
       });
     } catch (err) {
@@ -123,15 +139,174 @@
     }
   };
 
+  const captureAnchor = (a: HTMLAnchorElement, blob: Blob) =>
+    capture(blob, a.getAttribute('download') || '', () => origAnchorClick.call(a));
+
+  interface Announced {
+    fields?: [string, string][];
+    multipart?: boolean;
+    sure?: boolean;
+  }
+
+  const site = (host: string) => host.split('.').slice(-2).join('.');
+
+  /**
+   * Hands an address to the extension instead of letting the page open it.
+   * `sure` is what tells the file from the advert many sites open on the first
+   * click: the relay waits a little for something better than an unsure one.
+   */
+  const announce = (
+    address: string | URL,
+    { fields, multipart, sure: known }: Announced = {}
+  ): boolean => {
+    let url: URL;
+    try {
+      url = new URL(address, document.baseURI);
+    } catch {
+      return false;
+    }
+    if (!/^(https?|magnet):$/.test(url.protocol)) return false;
+    const sure =
+      known ??
+      (url.protocol === 'magnet:' ||
+        /\.torrent$/i.test(url.pathname) ||
+        site(url.hostname) === site(location.hostname));
+    post({ type: 'url', url: url.href, sure, fields, multipart });
+    return true;
+  };
+
+  /** True when the address was taken over, so the page must not open it */
+  const takeOver = (address: string | URL, sure?: boolean): boolean => {
+    if (!armedNonce) return false;
+    const file = fileAt(String(address));
+    if (!file) return announce(address, { sure });
+    void capture(file, '', () => {});
+    return true;
+  };
+
   const hookedAnchorClick = function (this: HTMLAnchorElement) {
     if (armedNonce) {
-      const blob = isTorrentAnchor(this);
+      const blob = fileAt(this.href);
       if (blob) {
-        void capture(this, blob);
+        void captureAnchor(this, blob);
         return;
       }
+      // In the document, the click goes through the page's handlers first and
+      // reaches onWindowClick; a detached link has nowhere to go but here
+      if (!this.isConnected && takeOver(this.href)) return;
     }
     return origAnchorClick.call(this);
+  };
+
+  const origOpen = window.open;
+  const hookedOpen = function (this: Window, ...args: Parameters<typeof window.open>) {
+    if (args[0] && takeOver(args[0])) return null;
+    return origOpen.apply(window, args);
+  } as typeof window.open;
+
+  const sendForm = (form: HTMLFormElement, submitter?: HTMLElement | null): boolean => {
+    if (!armedNonce) return false;
+    const setting = (name: string) =>
+      submitter?.getAttribute('form' + name) ?? form.getAttribute(name) ?? '';
+    const fields = [...new FormData(form, submitter)].filter(
+      (entry): entry is [string, string] => typeof entry[1] === 'string'
+    );
+    const url = new URL(setting('action') || location.href, document.baseURI);
+    if (/^post$/i.test(setting('method'))) {
+      return announce(url, { fields, multipart: /multipart/i.test(setting('enctype')) });
+    }
+    url.search = new URLSearchParams(fields).toString();
+    return announce(url);
+  };
+
+  const origSubmit = HTMLFormElement.prototype.submit;
+  const hookedSubmit = function (this: HTMLFormElement) {
+    if (!sendForm(this)) origSubmit.call(this);
+  };
+
+  const frameSrc = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
+  const hookedFrameSrc: PropertyDescriptor | undefined = frameSrc && {
+    ...frameSrc,
+    set(this: HTMLIFrameElement, value: string) {
+      // Only this site's: pages load their adverts in frames as well
+      let own = false;
+      try {
+        own = new URL(value, document.baseURI).host === location.host;
+      } catch {
+        // Not an address: the browser decides
+      }
+      if (!(own && takeOver(value))) frameSrc.set?.call(this, value);
+    },
+  };
+
+  // Last in line, so a page that handles the event itself is left to do it
+  const onWindowSubmit = (event: SubmitEvent) => {
+    if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
+    if (sendForm(event.target, event.submitter)) event.preventDefault();
+  };
+  const samePage = (a: HTMLAnchorElement) => a.href.split('#')[0] === location.href.split('#')[0];
+  const linkOf = (event: Event): HTMLAnchorElement | undefined =>
+    event
+      .composedPath()
+      .find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
+
+  /** The link the user chose, when it is one: wherever it leads, it is no advert */
+  let chosen: HTMLAnchorElement | null | undefined;
+  /** The link around a button that was chosen: following it is not the point */
+  let around: HTMLAnchorElement | null = null;
+  const onFirstClick = (event: MouseEvent) => {
+    if (chosen !== undefined) return;
+    const link = linkOf(event) ?? null;
+    const path = event.composedPath();
+    const inButton = path
+      .slice(0, link ? path.indexOf(link) : 0)
+      .some((node) => node instanceof Element && node.matches('button,input,[role="button"]'));
+    chosen = inButton ? null : link;
+    around = inButton ? link : null;
+    if (!link || samePage(link)) return;
+    // A page that keeps the click to itself would let the browser follow the
+    // link before onWindowClick is told about it
+    const { stopPropagation, stopImmediatePropagation, preventDefault } = event;
+    let handled = inButton;
+    event.preventDefault = () => {
+      handled = true;
+      preventDefault.call(event);
+    };
+    const keepHere = (stop: () => void) => () => {
+      stop.call(event);
+      if (event.defaultPrevented) return;
+      preventDefault.call(event);
+      // Once the page is done: it may still say it handles the click itself
+      setTimeout(() => handled || takeOver(link.href, false));
+    };
+    event.stopPropagation = keepHere(stopPropagation);
+    event.stopImmediatePropagation = keepHere(stopImmediatePropagation);
+  };
+  const onWindowClick = (event: MouseEvent) => {
+    if (event.defaultPrevented) return;
+    const a = linkOf(event);
+    if (!a || samePage(a)) return;
+    if (a === around || takeOver(a.href, a === chosen || undefined)) event.preventDefault();
+  };
+
+  const onClickRequest = (event: Event) => {
+    const [target] = event.composedPath();
+    if ((event as CustomEvent).detail === armedNonce && target instanceof HTMLElement) {
+      target.click();
+    }
+  };
+
+  // location.href = …: the one way out that has no function to wrap
+  interface NavigateEvent extends Event {
+    hashChange: boolean;
+    navigationType: string;
+    destination: { url: string; sameDocument: boolean };
+  }
+  const navigation = (window as unknown as { navigation?: EventTarget }).navigation;
+  const onNavigate = (event: Event) => {
+    const { hashChange, navigationType, destination } = event as NavigateEvent;
+    if (hashChange || destination.sameDocument || /traverse|reload/.test(navigationType)) return;
+    if (event.cancelable && takeOver(destination.url)) event.preventDefault();
   };
 
   const installHooks = () => {
@@ -139,6 +314,14 @@
     URL.revokeObjectURL = hookedRevokeObjectURL;
     HTMLAnchorElement.prototype.click = hookedAnchorClick;
     document.addEventListener('click', onDocumentClick, true);
+    window.open = hookedOpen;
+    HTMLFormElement.prototype.submit = hookedSubmit;
+    if (hookedFrameSrc) Object.defineProperty(HTMLIFrameElement.prototype, 'src', hookedFrameSrc);
+    window.addEventListener('submit', onWindowSubmit);
+    window.addEventListener('click', onFirstClick, true);
+    window.addEventListener('click', onWindowClick);
+    window.addEventListener('__tecClick', onClickRequest);
+    navigation?.addEventListener('navigate', onNavigate);
   };
 
   const restoreHooks = () => {
@@ -154,6 +337,19 @@
       HTMLAnchorElement.prototype.click = origAnchorClick;
     }
     document.removeEventListener('click', onDocumentClick, true);
+    if (window.open === hookedOpen) window.open = origOpen;
+    if (HTMLFormElement.prototype.submit === hookedSubmit) {
+      HTMLFormElement.prototype.submit = origSubmit;
+    }
+    const src = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src');
+    if (frameSrc && src?.set === hookedFrameSrc?.set) {
+      Object.defineProperty(HTMLIFrameElement.prototype, 'src', frameSrc);
+    }
+    window.removeEventListener('submit', onWindowSubmit);
+    window.removeEventListener('click', onFirstClick, true);
+    window.removeEventListener('click', onWindowClick);
+    window.removeEventListener('__tecClick', onClickRequest);
+    navigation?.removeEventListener('navigate', onNavigate);
   };
 
   // Anchors attached to the DOM and clicked via dispatchEvent / user gesture
@@ -162,22 +358,25 @@
     const target = event.target as Element | null;
     const a = target?.closest?.('a[href]') as HTMLAnchorElement | null;
     if (!a) return;
-    const blob = isTorrentAnchor(a);
+    const blob = fileAt(a.href);
     if (!blob) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    void capture(a, blob);
+    void captureAnchor(a, blob);
   };
 
   window.addEventListener('message', (event: MessageEvent) => {
     // Same-window messages only (jsdom reports source as null; the nonce is
     // the actual guard against unrelated messages)
     if (event.source !== window && event.source !== null) return;
+    if (pageOrigin !== null && event.origin !== pageOrigin) return;
     const data = event.data as { __tecCaptureControl?: string; nonce?: string } | null;
     if (!data || !data.__tecCaptureControl) return;
     if (data.__tecCaptureControl === 'arm' && typeof data.nonce === 'string') {
       armedNonce = data.nonce;
       blobs.clear();
+      chosen = undefined;
+      around = null;
       installHooks();
       post({ type: 'armed' });
     } else if (data.__tecCaptureControl === 'disarm' && data.nonce === armedNonce) {

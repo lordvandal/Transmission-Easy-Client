@@ -2,15 +2,15 @@ import { arrayBufferToBase64 } from './tools/binaryConversion';
 import getLogger from './tools/getLogger';
 import ErrorWithCode from './tools/ErrorWithCode';
 import fetchWithTimeout from './tools/fetchWithTimeout';
+import { toRequestInit, type PageRequest } from './tools/pageRequest';
 import readBoundedBlob from './tools/readBoundedBlob';
 import { serializeError } from 'serialize-error';
 import { DOWNLOAD_TIMEOUT, MAX_FETCH_SIZE } from './constants';
 
 const logger = getLogger('tabUrlFetch');
 
-interface FetchMessage {
+interface FetchMessage extends Partial<PageRequest> {
   action: string;
-  url?: string;
 }
 
 interface FetchResult {
@@ -44,14 +44,14 @@ declare global {
         response: (result: { result?: FetchResult; error?: unknown }) => void
       ) => {
         // No initialiser: the cases assign and the default returns.
-        let promise: Promise<FetchResult> | null;
+        let promise: Promise<FetchResult>;
 
         switch (message && message.action) {
           case 'fetchUrl': {
             if (!message.url) {
               promise = Promise.reject(new Error('URL is required'));
             } else {
-              promise = closeLockWrap(fetchUrl(message.url));
+              promise = closeLockWrap(fetchUrl({ ...message, url: message.url }));
             }
             break;
           }
@@ -63,28 +63,26 @@ declare global {
           }
         }
 
-        if (promise) {
-          promise
-            .then(
-              (result) => {
-                response({ result });
-              },
-              (err) => {
-                response({ error: serializeError(err) });
-              }
-            )
-            .catch((err) => {
-              logger.error('Send response error', err);
-            });
-          return true;
-        }
+        promise
+          .then(
+            (result) => {
+              response({ result });
+            },
+            (err) => {
+              response({ error: serializeError(err) });
+            }
+          )
+          .catch((err) => {
+            logger.error('Send response error', err);
+          });
+        return true;
       }
     );
 
-    function fetchUrl(url: string): Promise<FetchResult> {
+    function fetchUrl(request: PageRequest): Promise<FetchResult> {
       // Timeout spans the body read too — a stalled server must not keep the
       // closeLockWrap beforeunload handler engaged forever
-      return fetchWithTimeout(url, undefined, DOWNLOAD_TIMEOUT, (response) => {
+      return fetchWithTimeout(request.url, toRequestInit(request), DOWNLOAD_TIMEOUT, (response) => {
         if (!response.ok) {
           throw new ErrorWithCode(
             `${response.status}: ${response.statusText}`,

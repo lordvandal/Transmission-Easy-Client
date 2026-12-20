@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { types, destroy, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { types, destroy } from 'mobx-state-tree';
 import TorrentStore from '../TorrentStore';
 import TorrentListStore from '../TorrentListStore';
 
@@ -116,6 +117,12 @@ describe('TorrentListStore', () => {
       const labelIndex = (l: string) => labels.indexOf(l);
       expect(labelIndex('hd')).toBeLessThan(labelIndex('movies'));
       expect(labelIndex('movies')).toBeLessThan(labelIndex('music'));
+    });
+
+    it('sorts the labels as a reader would, whatever their case', () => {
+      const r = createRoot({}, [makeTorrent({ id: 1, labels: ['Zoo', 'movies', 'été', 'fun'] })]);
+      const labels = r.torrentList.filters.filter((f) => !f.custom).map((f) => f.label);
+      expect(labels).toEqual(['été', 'fun', 'movies', 'Zoo']);
     });
 
     it('marks torrent labels as non-custom', () => {
@@ -299,5 +306,21 @@ describe('TorrentListStore', () => {
       ]);
       expect(r.torrentList.sortedTorrentIds).toEqual([20, 10]);
     });
+  });
+});
+
+describe('TorrentListStore — isNarrowed', () => {
+  it.each([
+    ['everything', {}, false],
+    ['a category', { selectedLabel: { label: 'PAUSED', custom: true } }, true],
+    [
+      'a label that happens to be called ALL',
+      { selectedLabel: { label: 'ALL', custom: false } },
+      true,
+    ],
+    ['a search', { searchQuery: 'iso' }, true],
+    ['what the settings hide', { hideSeedingTorrents: true, hideFinishedTorrents: true }, false],
+  ])('with %s', (_name, config, expected) => {
+    expect(createRoot(config).torrentList.isNarrowed).toBe(expected);
   });
 });

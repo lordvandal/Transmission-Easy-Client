@@ -1,5 +1,5 @@
 import { useRef, useCallback, useEffect } from 'react';
-import { DragEvent, MouseEvent } from 'react';
+import type { DragEvent, MouseEvent } from 'react';
 import { MIN_COLUMN_WIDTH } from '../constants';
 
 interface Column {
@@ -126,10 +126,6 @@ export function useTableHeadColumn({
     endResizeRef.current = endResize;
   }, [endResize]);
 
-  const handleResizeClick = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    e.stopPropagation();
-  }, []);
-
   const handleResizeMouseDown = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
       e.stopPropagation();
@@ -152,6 +148,8 @@ export function useTableHeadColumn({
   const handleSort = useCallback(
     (e: MouseEvent<HTMLTableCellElement>) => {
       e.preventDefault();
+      // The end of a resize is not a click on the title
+      if ((e.target as Element).closest('.resize-el')) return;
       let direction = 1;
       if (isSorted) {
         direction = sortDirection === 1 ? 0 : 1;
@@ -174,7 +172,6 @@ export function useTableHeadColumn({
     handleDragStart,
     handleDragOver,
     handleDrop,
-    handleResizeClick,
     handleResizeMouseDown,
     handleSort,
   };

@@ -1,4 +1,5 @@
-import { getRoot, types, Instance } from 'mobx-state-tree';
+import type { Instance } from 'mobx-state-tree';
+import { getRoot, types } from 'mobx-state-tree';
 import ListSelectStore from './ListSelectStore';
 import {
   createColumnSorter,
@@ -50,7 +51,7 @@ const TorrentListStore = types
           // Add "No Label" filter
           result.push({ label: NO_LABEL, custom: true });
           // Add each unique label as a non-custom filter
-          const sorted = Array.from(labelSet).sort();
+          const sorted = Array.from(labelSet).sort((a, b) => a.localeCompare(b));
           for (const label of sorted) {
             result.push({ label, custom: false });
           }
@@ -175,6 +176,15 @@ const TorrentListStore = types
       },
       get sortedTorrentIds(): number[] {
         return this.sortedTorrents.map((torrent) => torrent.id);
+      },
+      /** Whether a category or a search, both in sight, leaves torrents out */
+      get isNarrowed(): boolean {
+        const { config } = getRoot<{
+          config?: { selectedLabel: { label: string; custom: boolean }; searchQuery: string };
+        }>(self);
+        if (!config) return false;
+        const { label, custom } = config.selectedLabel;
+        return !!config.searchQuery || !custom || label !== 'ALL';
       },
       get _sortedIds(): number[] {
         return this.sortedTorrentIds;
