@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Poměr"
     },
-    "OV_COL_AVAIL": {
-        "message": "Dostupnost"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Dost."
-    },
     "OV_COL_LABEL": {
         "message": "Štítek"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Neaktivní"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Bez štítku"
     },
     "OV_FL_CHECKED": {
         "message": "Zkontrolováno"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Smazat .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Smazat data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Smazat .torrent + data"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Zavřít"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Opravdu chcete odebrat vybraný torrent?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Opravdu chcete odebrat %d vybraných torrentů?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Opravdu chcete odebrat vybraný torrent A smazat všechna stažená data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Opravdu chcete odebrat %d vybraných torrentů A smazat všechna stažená data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ano"
-    },
-    "DLG_BTN_NO": {
-        "message": "Ne"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Zrušit"
     },
     "DLG_BTN_APPLY": {
         "message": "Použít"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Vložte URL torrentu"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Uživatelské jméno"
@@ -239,20 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Klient"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Zadejte nový štítek pro vybraný torrent"
     },
     "defaultPath": {
         "message": "Výchozí složka"
     },
     "add": {
         "message": "Přidat"
-    },
-    "available": {
-        "message": "Dostupný"
     },
     "up": {
         "message": "Nahoru"
@@ -272,11 +233,14 @@
     "fileSizeError": {
         "message": "Soubor je příliš velký"
     },
+    "privateRedirect": {
+        "message": "Odkaz vede na adresu v soukromé síti, proto nebyl otevřen."
+    },
+    "backupTooBig": {
+        "message": "Tato záloha je pro online úložiště prohlížeče příliš velká. Stávající zůstala zachována."
+    },
     "addInTorrentClient": {
         "message": "Přidat do Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Torrent soubor pravděpodobně již existuje!"
     },
     "currentDirectory": {
         "message": "Aktuální složka"
@@ -429,7 +393,7 @@
         "message": "Barva odznaku ikony"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet odkaz"
     },
     "copy": {
         "message": "Kopírovat"
@@ -451,12 +415,6 @@
     },
     "themeDark": {
         "message": "Tmavý"
-    },
-    "configureClient": {
-        "message": "Nastavit Transmission"
-    },
-    "configureClientHint": {
-        "message": "Nastavte připojení k serveru Transmission pro začátek."
     },
     "openOptions": {
         "message": "Otevřít nastavení"
@@ -668,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackery"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limity sdílení"
-    },
     "DT_COMMENT": {
         "message": "Komentář"
     },
@@ -695,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Webové seedy"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Úroveň"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedy"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Stav"
     },
     "DT_TRACKER_LIST": {
         "message": "Seznam trackerů"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Jedna URL na řádek, prázdný řádek mezi úrovněmi"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Režim poměru sdílení"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limit poměru sdílení"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Režim sdílení při nečinnosti"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limit nečinnosti sdílení (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Použít globální nastavení"
@@ -736,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Bez omezení"
-    },
-    "DT_APPLY": {
-        "message": "Použít"
     },
     "OV_COL_ACTIVITY": {
         "message": "Naposledy aktivní"
@@ -787,15 +715,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limit odesílání"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respektuje limity relace"
-    },
-    "DT_ENABLED": {
-        "message": "Povoleno"
-    },
-    "DT_DISABLED": {
-        "message": "Zakázáno"
     },
     "DT_ETA_IDLE": {
         "message": "Časový limit nečinnosti"
@@ -884,9 +803,6 @@
     },
     "defaultTrackers": {
         "message": "Výchozí trackery"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Šířka pásma"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximální počet protějšků"
@@ -1560,5 +1476,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Jednou pro každou hranici"
+    },
+    "torrentAddress": {
+        "message": "Adresa torrent souboru nebo magnet odkaz"
+    },
+    "labelsHint": {
+        "message": "Oddělené čárkami"
+    },
+    "removeOne": {
+        "message": "Odebrat torrent?"
+    },
+    "removeMany": {
+        "message": "Odebrat torrenty?"
+    },
+    "removeDataOne": {
+        "message": "Odebrat torrent i jeho soubory?"
+    },
+    "removeDataMany": {
+        "message": "Odebrat torrenty i jejich soubory?"
+    },
+    "removeKeepsData": {
+        "message": "Stažené soubory zůstanou na serveru."
+    },
+    "removeErasesData": {
+        "message": "Všechna stažená data budou ze serveru smazána."
+    },
+    "folder": {
+        "message": "Složka"
+    },
+    "groupTransfer": {
+        "message": "Přenos"
+    },
+    "groupDates": {
+        "message": "Data a časy"
+    },
+    "groupContent": {
+        "message": "Obsah"
+    },
+    "groupSpeed": {
+        "message": "Rychlost a připojení"
+    },
+    "partOf": {
+        "message": "$part$ z $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Ke stažení"
+    },
+    "noMatchingFiles": {
+        "message": "Žádný soubor neodpovídá"
+    },
+    "mixedPriority": {
+        "message": "Smíšená"
+    },
+    "setupBackupTitle": {
+        "message": "Obnovit vaše nastavení?"
+    },
+    "setupBackupHint": {
+        "message": "Prohlížeč uchovává online zálohu tohoto rozšíření. Můžete pokračovat přesně tam, kde jste skončili."
+    },
+    "setupBackupServer": {
+        "message": "Váš server s uživatelským jménem a heslem"
+    },
+    "setupBackupPrefs": {
+        "message": "Vaše předvolby"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Zobrazení, oznámení, kontextová nabídka a složky"
+    },
+    "setupManual": {
+        "message": "Nastavit ručně"
+    },
+    "setupStepBackup": {
+        "message": "Vaše záloha"
+    },
+    "setupStepAddress": {
+        "message": "Adresa"
+    },
+    "setupStepReady": {
+        "message": "Hotovo"
+    },
+    "setupAddressTitle": {
+        "message": "Kde je váš server?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission musí běžet a mít zapnutý vzdálený přístup."
+    },
+    "setupAddressLabel": {
+        "message": "Adresa Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Vložte adresu, na které v prohlížeči otevíráte Transmission. Port a cesta se rozpoznají samy."
+    },
+    "setupContinue": {
+        "message": "Pokračovat"
+    },
+    "setupBack": {
+        "message": "Zpět"
+    },
+    "setupConnecting": {
+        "message": "Připojování…"
+    },
+    "setupConnect": {
+        "message": "Připojit"
+    },
+    "setupAccountTitle": {
+        "message": "Váš server je chráněný"
+    },
+    "setupAccountHint": {
+        "message": "$server$ žádá uživatelské jméno a heslo Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Jste připojeni"
+    },
+    "setupReadyHint": {
+        "message": "$server$ odpovídá. Vyberte, jak zobrazit torrenty. Později to můžete změnit.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Uchovat online zálohu"
+    },
+    "setupKeepBackupHint": {
+        "message": "Vaše nastavení včetně hesla se uloží do účtu prohlížeče pro vaše další počítače."
+    },
+    "setupOpenList": {
+        "message": "Zobrazit moje torrenty"
+    },
+    "setupUnreachable": {
+        "message": "Na této adrese nic neodpovídá"
+    },
+    "setupUnreachableHint": {
+        "message": "Zkontrolujte adresu a port a zda Transmission běží."
+    },
+    "setupCertificateHint": {
+        "message": "Pokud server používá vlastní certifikát, otevřete nejprve tuto adresu na kartě a přijměte ho."
+    },
+    "setupDenied": {
+        "message": "Server odmítá tento počítač"
+    },
+    "setupDeniedHint": {
+        "message": "V Transmission přidejte IP adresu tohoto počítače na seznam povolených pro vzdálený přístup a zkuste to znovu."
+    },
+    "setupHostRefused": {
+        "message": "Server odmítá tento název"
+    },
+    "setupHostRefusedHint": {
+        "message": "Použijte raději jeho IP adresu, nebo název přidejte na seznam povolených hostitelů v Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Toto není Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Na této adrese něco odpovídá, ale není to Transmission. Zkontrolujte port a cestu."
+    },
+    "setupWrongAccount": {
+        "message": "Chybné uživatelské jméno nebo heslo"
+    },
+    "setupWrongAccountHint": {
+        "message": "Použijte ty, které jsou v Transmission zvoleny pro vzdálený přístup."
+    },
+    "setupBackupFailed": {
+        "message": "Online zálohu se nepodařilo uložit. Můžete to zkusit znovu v nastavení."
     }
 }

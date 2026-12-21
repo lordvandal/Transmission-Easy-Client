@@ -72,13 +72,6 @@
     "OV_COL_SHARED": {
         "message": "分享率"
     },
-    "OV_COL_AVAIL": {
-        "message": "健康度"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "健康",
-        "originalKey": "OV_COL_AVAIL"
-    },
     "OV_COL_LABEL": {
         "message": "标签"
     },
@@ -118,9 +111,6 @@
     "OV_CAT_INACTIVE": {
         "message": "停止"
     },
-    "OV_CAT_NOLABEL": {
-        "message": "其他"
-    },
     "OV_FL_CHECKED": {
         "message": "已检查",
         "modifed": 1
@@ -151,43 +141,40 @@
         "message": "已停滞"
     },
     "MF_DONT": {
-        "message": "取消下载(D)"
+        "message": "取消下载"
     },
     "MF_HIGH": {
-        "message": "较高优先级(H)",
+        "message": "较高优先级",
         "modifed": 1
     },
     "MF_LOW": {
-        "message": "较低优先级(L)",
+        "message": "较低优先级",
         "modifed": 1
     },
     "MF_NORMAL": {
-        "message": "正常优先级(N)",
+        "message": "正常优先级",
         "modifed": 1
     },
     "ML_START": {
-        "message": "开始(S)"
+        "message": "开始"
     },
     "ML_STOP": {
-        "message": "停止(S)"
+        "message": "停止"
     },
     "ML_FORCE_RECHECK": {
-        "message": "强制校验(H)"
+        "message": "强制校验"
     },
     "ML_REMOVE": {
-        "message": "移除(R)"
+        "message": "移除"
     },
     "ML_REMOVE_AND": {
-        "message": "移除并(N)"
+        "message": "移除并"
     },
     "ML_DELETE_TORRENT": {
-        "message": "删除 Torrent(D)"
-    },
-    "ML_DELETE_DATA": {
-        "message": "删除数据(L)"
+        "message": "删除 Torrent"
     },
     "ML_DELETE_DATATORRENT": {
-        "message": "删除 Torrent 和数据(E)"
+        "message": "删除 Torrent 和数据"
     },
     "MENU_UNLIMITED": {
         "message": "无限制"
@@ -200,48 +187,22 @@
         "message": "远程"
     },
     "MM_FILE_ADD_URL": {
-        "message": "从链接添加 Torrent(U)..."
+        "message": "从链接添加 Torrent..."
     },
     "STM_TORRENTS_RESUMEALL": {
-        "message": "续传所有的 Torrent(R)"
+        "message": "续传所有的 Torrent"
     },
     "STM_TORRENTS_PAUSEALL": {
-        "message": "暂停所有的 Torrent(P)"
+        "message": "暂停所有的 Torrent"
     },
     "DLG_BTN_CLOSE": {
-        "message": "关闭(C)"
-    },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "您确定要移除选定的 Torrent 吗？"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "您确定要移除选定的 %d 个 Torrent 吗？"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "您确定要移除选定的 Torrent 并删除所有已下载的数据吗？"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "您确定要移除选定的 %d 个 Torrent 并删除所有已下载的数据吗？"
-    },
-    "DLG_BTN_YES": {
-        "message": "是"
-    },
-    "DLG_BTN_NO": {
-        "message": "否"
+        "message": "关闭"
     },
     "DLG_BTN_CANCEL": {
         "message": "取消"
     },
     "DLG_BTN_APPLY": {
-        "message": "应用(A)"
-    },
-    "DLG_BTN_OK": {
-        "message": "确定"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "粘贴 Torrent URL",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
+        "message": "应用"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "用户"
@@ -252,13 +213,11 @@
     "PRS_COL_IP": {
         "message": "IP/主机"
     },
+    "PRS_COL_CLIENT": {
+        "message": "客户端"
+    },
     "PRS_COL_PORT": {
         "message": "端口"
-    },
-    "enterNewLabel": {
-        "message": "为选定的 Torrent 输入新的标签",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
     },
     "defaultPath": {
         "message": "默认目录",
@@ -268,17 +227,13 @@
     "add": {
         "message": "添加"
     },
-    "available": {
-        "message": "可存取",
-        "originalKey": "STATUS_REMOTE_01"
-    },
     "up": {
-        "message": "上移(U)",
+        "message": "上移",
         "originalKey": "ML_QUEUEUP",
         "modifed": 1
     },
     "down": {
-        "message": "下移(D)",
+        "message": "下移",
         "originalKey": "ML_QUEUEDOWN",
         "modifed": 1
     },
@@ -296,11 +251,14 @@
     "fileSizeError": {
         "message": "文件过大"
     },
+    "privateRedirect": {
+        "message": "该链接指向私有网络中的地址，因此未被打开。"
+    },
+    "backupTooBig": {
+        "message": "此备份太大，浏览器的在线存储放不下。已保留原有的备份。"
+    },
     "addInTorrentClient": {
         "message": "添加到 Transmission"
-    },
-    "torrentFileExists": {
-        "message": "该种子文件可能已存在！"
     },
     "currentDirectory": {
         "message": "当前目录"
@@ -454,10 +412,10 @@
         "message": "图标徽章颜色"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "磁力链接"
     },
     "copy": {
-        "message": "复制(C)"
+        "message": "复制"
     },
     "shortName": {
         "message": "简称"
@@ -476,12 +434,6 @@
     },
     "themeDark": {
         "message": "深色"
-    },
-    "configureClient": {
-        "message": "配置 Transmission"
-    },
-    "configureClientHint": {
-        "message": "请配置您的 Transmission 服务器连接以开始使用。"
     },
     "openOptions": {
         "message": "打开设置"
@@ -693,9 +645,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "做种限制"
-    },
     "DT_COMMENT": {
         "message": "备注"
     },
@@ -720,38 +669,14 @@
     "DT_WEBSEEDS": {
         "message": "Web 种子"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "层级"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "种子"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "用户"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "状态"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker 列表"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "每行一个 URL，层级之间以空行分隔"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "分享率模式"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "分享率限制"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "空闲做种模式"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "空闲做种限制（分钟）"
     },
     "DT_USE_GLOBAL": {
         "message": "使用全局设置"
@@ -761,9 +686,6 @@
     },
     "DT_UNLIMITED": {
         "message": "无限制"
-    },
-    "DT_APPLY": {
-        "message": "应用"
     },
     "OV_COL_ACTIVITY": {
         "message": "最后活动"
@@ -812,15 +734,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "上传限制"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "遵循全局限制"
-    },
-    "DT_ENABLED": {
-        "message": "已启用"
-    },
-    "DT_DISABLED": {
-        "message": "已禁用"
     },
     "DT_ETA_IDLE": {
         "message": "空闲超时"
@@ -909,9 +822,6 @@
     },
     "defaultTrackers": {
         "message": "默认 Tracker"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "带宽"
     },
     "DT_PEER_LIMIT": {
         "message": "最大连接数"
@@ -1585,5 +1495,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "每个阈值通知一次"
+    },
+    "torrentAddress": {
+        "message": "种子文件地址或磁力链接"
+    },
+    "labelsHint": {
+        "message": "用逗号分隔"
+    },
+    "removeOne": {
+        "message": "移除此种子？"
+    },
+    "removeMany": {
+        "message": "移除这些种子？"
+    },
+    "removeDataOne": {
+        "message": "移除此种子及其文件？"
+    },
+    "removeDataMany": {
+        "message": "移除这些种子及其文件？"
+    },
+    "removeKeepsData": {
+        "message": "已下载的文件会保留在服务器上。"
+    },
+    "removeErasesData": {
+        "message": "所有已下载的数据都会从服务器上删除。"
+    },
+    "folder": {
+        "message": "文件夹"
+    },
+    "groupTransfer": {
+        "message": "传输"
+    },
+    "groupDates": {
+        "message": "日期"
+    },
+    "groupContent": {
+        "message": "内容"
+    },
+    "groupSpeed": {
+        "message": "速度与连接"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "待下载"
+    },
+    "noMatchingFiles": {
+        "message": "没有匹配的文件"
+    },
+    "mixedPriority": {
+        "message": "混合"
+    },
+    "setupBackupTitle": {
+        "message": "要恢复您的设置吗？"
+    },
+    "setupBackupHint": {
+        "message": "浏览器中保存着此扩展的在线备份。您可以从上次的状态继续使用。"
+    },
+    "setupBackupServer": {
+        "message": "您的服务器，包括用户名和密码"
+    },
+    "setupBackupPrefs": {
+        "message": "您的偏好"
+    },
+    "setupBackupPrefsHint": {
+        "message": "显示、通知、右键菜单和文件夹"
+    },
+    "setupManual": {
+        "message": "手动设置"
+    },
+    "setupStepBackup": {
+        "message": "您的备份"
+    },
+    "setupStepAddress": {
+        "message": "地址"
+    },
+    "setupStepReady": {
+        "message": "完成"
+    },
+    "setupAddressTitle": {
+        "message": "您的服务器在哪里？"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission 必须正在运行，并已开启远程访问。"
+    },
+    "setupAddressLabel": {
+        "message": "Transmission 地址"
+    },
+    "setupAddressHint": {
+        "message": "粘贴您在浏览器中打开 Transmission 时使用的地址。端口和路径会自动识别。"
+    },
+    "setupContinue": {
+        "message": "继续"
+    },
+    "setupBack": {
+        "message": "返回"
+    },
+    "setupConnecting": {
+        "message": "正在连接…"
+    },
+    "setupConnect": {
+        "message": "连接"
+    },
+    "setupAccountTitle": {
+        "message": "您的服务器受保护"
+    },
+    "setupAccountHint": {
+        "message": "$server$ 需要 Transmission 的用户名和密码。",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "已连接"
+    },
+    "setupReadyHint": {
+        "message": "$server$ 有响应。请选择种子的显示方式，之后可以更改。",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "保留在线备份"
+    },
+    "setupKeepBackupHint": {
+        "message": "您的设置（包括密码）将保存在浏览器帐户中，供您的其他电脑使用。"
+    },
+    "setupOpenList": {
+        "message": "查看我的种子"
+    },
+    "setupUnreachable": {
+        "message": "此地址没有响应"
+    },
+    "setupUnreachableHint": {
+        "message": "请检查地址和端口，并确认 Transmission 正在运行。"
+    },
+    "setupCertificateHint": {
+        "message": "如果服务器使用自己的证书，请先在标签页中打开此地址并接受证书。"
+    },
+    "setupDenied": {
+        "message": "服务器拒绝了这台电脑"
+    },
+    "setupDeniedHint": {
+        "message": "请在 Transmission 中将这台电脑的 IP 地址加入远程访问白名单，然后重试。"
+    },
+    "setupHostRefused": {
+        "message": "服务器拒绝了此名称"
+    },
+    "setupHostRefusedHint": {
+        "message": "请改用它的 IP 地址，或将此名称加入 Transmission 的主机白名单。"
+    },
+    "setupNotTransmission": {
+        "message": "这不是 Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "此地址有响应，但不是 Transmission。请检查端口和路径。"
+    },
+    "setupWrongAccount": {
+        "message": "用户名或密码错误"
+    },
+    "setupWrongAccountHint": {
+        "message": "请使用在 Transmission 中为远程访问设置的用户名和密码。"
+    },
+    "setupBackupFailed": {
+        "message": "无法保存在线备份。您可以在设置中重试。"
     }
 }

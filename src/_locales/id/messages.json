@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Rasio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Ketersediaan"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Ters."
-    },
     "OV_COL_LABEL": {
         "message": "Label"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Tidak Aktif"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Tanpa Label"
     },
     "OV_FL_CHECKED": {
         "message": "Diperiksa"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Hapus .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Hapus Data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Hapus .torrent + Data"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Tutup"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Apakah Anda yakin ingin menghapus torrent yang dipilih?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Apakah Anda yakin ingin menghapus %d torrent yang dipilih?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Apakah Anda yakin ingin menghapus torrent yang dipilih DAN menghapus semua data yang diunduh?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Apakah Anda yakin ingin menghapus %d torrent yang dipilih DAN menghapus semua data yang diunduh?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ya"
-    },
-    "DLG_BTN_NO": {
-        "message": "Tidak"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Batal"
     },
     "DLG_BTN_APPLY": {
         "message": "Terapkan"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Tempel URL torrent"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Nama Pengguna"
@@ -239,20 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Klien"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Masukkan label baru untuk torrent yang dipilih"
     },
     "defaultPath": {
         "message": "Direktori default"
     },
     "add": {
         "message": "Tambah"
-    },
-    "available": {
-        "message": "Tersedia"
     },
     "up": {
         "message": "Naik"
@@ -272,11 +233,14 @@
     "fileSizeError": {
         "message": "File terlalu besar"
     },
+    "privateRedirect": {
+        "message": "Tautan mengarah ke alamat di jaringan pribadi, jadi tidak diikuti."
+    },
+    "backupTooBig": {
+        "message": "Cadangan ini terlalu besar untuk penyimpanan online browser. Cadangan yang sudah ada tetap disimpan."
+    },
     "addInTorrentClient": {
         "message": "Tambah di Transmission"
-    },
-    "torrentFileExists": {
-        "message": "File torrent mungkin sudah ada!"
     },
     "currentDirectory": {
         "message": "Direktori saat ini"
@@ -429,7 +393,7 @@
         "message": "Warna lencana ikon"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Tautan magnet"
     },
     "copy": {
         "message": "Salin"
@@ -451,12 +415,6 @@
     },
     "themeDark": {
         "message": "Gelap"
-    },
-    "configureClient": {
-        "message": "Konfigurasi Transmission"
-    },
-    "configureClientHint": {
-        "message": "Silakan konfigurasi koneksi server Transmission Anda untuk memulai."
     },
     "openOptions": {
         "message": "Buka Pengaturan"
@@ -668,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Batas Semai"
-    },
     "DT_COMMENT": {
         "message": "Komentar"
     },
@@ -695,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Seed Web"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Tingkat"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seed"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peer"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Daftar Tracker"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Satu URL per baris, baris kosong di antara tingkat"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Mode Rasio Seed"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Batas Rasio Seed"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Mode Semai Diam"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Batas Semai Diam (mnt)"
     },
     "DT_USE_GLOBAL": {
         "message": "Gunakan Pengaturan Global"
@@ -736,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Tak terbatas"
-    },
-    "DT_APPLY": {
-        "message": "Terapkan"
     },
     "OV_COL_ACTIVITY": {
         "message": "Aktif Terakhir"
@@ -787,15 +715,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Batas Unggah"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Ikuti Batas Sesi"
-    },
-    "DT_ENABLED": {
-        "message": "Diaktifkan"
-    },
-    "DT_DISABLED": {
-        "message": "Dinonaktifkan"
     },
     "DT_ETA_IDLE": {
         "message": "Batas Waktu Diam"
@@ -884,9 +803,6 @@
     },
     "defaultTrackers": {
         "message": "Pelacak bawaan"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Lebar pita"
     },
     "DT_PEER_LIMIT": {
         "message": "Peer maksimum"
@@ -1560,5 +1476,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Sekali untuk setiap batas"
+    },
+    "torrentAddress": {
+        "message": "Alamat file torrent atau tautan magnet"
+    },
+    "labelsHint": {
+        "message": "Dipisahkan dengan koma"
+    },
+    "removeOne": {
+        "message": "Hapus torrent?"
+    },
+    "removeMany": {
+        "message": "Hapus semua torrent ini?"
+    },
+    "removeDataOne": {
+        "message": "Hapus torrent beserta filenya?"
+    },
+    "removeDataMany": {
+        "message": "Hapus semua torrent ini beserta filenya?"
+    },
+    "removeKeepsData": {
+        "message": "File yang sudah diunduh tetap ada di server."
+    },
+    "removeErasesData": {
+        "message": "Semua data yang sudah diunduh akan dihapus dari server."
+    },
+    "folder": {
+        "message": "Folder"
+    },
+    "groupTransfer": {
+        "message": "Transfer"
+    },
+    "groupDates": {
+        "message": "Tanggal"
+    },
+    "groupContent": {
+        "message": "Isi"
+    },
+    "groupSpeed": {
+        "message": "Kecepatan dan koneksi"
+    },
+    "partOf": {
+        "message": "$part$ dari $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Akan diunduh"
+    },
+    "noMatchingFiles": {
+        "message": "Tidak ada file yang cocok"
+    },
+    "mixedPriority": {
+        "message": "Campuran"
+    },
+    "setupBackupTitle": {
+        "message": "Pulihkan pengaturan Anda?"
+    },
+    "setupBackupHint": {
+        "message": "Browser Anda menyimpan cadangan online ekstensi ini. Anda dapat melanjutkan dari tempat terakhir."
+    },
+    "setupBackupServer": {
+        "message": "Server Anda, dengan nama pengguna dan kata sandinya"
+    },
+    "setupBackupPrefs": {
+        "message": "Preferensi Anda"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Tampilan, notifikasi, menu konteks, dan folder"
+    },
+    "setupManual": {
+        "message": "Atur secara manual"
+    },
+    "setupStepBackup": {
+        "message": "Cadangan Anda"
+    },
+    "setupStepAddress": {
+        "message": "Alamat"
+    },
+    "setupStepReady": {
+        "message": "Siap"
+    },
+    "setupAddressTitle": {
+        "message": "Di mana server Anda?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission harus berjalan dengan akses jarak jauh aktif."
+    },
+    "setupAddressLabel": {
+        "message": "Alamat Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Tempel alamat yang Anda buka di browser untuk melihat Transmission. Port dan jalurnya dikenali secara otomatis."
+    },
+    "setupContinue": {
+        "message": "Lanjutkan"
+    },
+    "setupBack": {
+        "message": "Kembali"
+    },
+    "setupConnecting": {
+        "message": "Menghubungkan…"
+    },
+    "setupConnect": {
+        "message": "Hubungkan"
+    },
+    "setupAccountTitle": {
+        "message": "Server Anda dilindungi"
+    },
+    "setupAccountHint": {
+        "message": "$server$ meminta nama pengguna dan kata sandi Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Anda terhubung"
+    },
+    "setupReadyHint": {
+        "message": "$server$ merespons. Pilih cara menampilkan torrent Anda; Anda dapat mengubahnya nanti.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Simpan cadangan online"
+    },
+    "setupKeepBackupHint": {
+        "message": "Pengaturan Anda, termasuk kata sandi, akan disimpan di akun browser untuk komputer Anda yang lain."
+    },
+    "setupOpenList": {
+        "message": "Lihat torrent saya"
+    },
+    "setupUnreachable": {
+        "message": "Tidak ada respons di alamat ini"
+    },
+    "setupUnreachableHint": {
+        "message": "Periksa alamat dan port, dan pastikan Transmission berjalan."
+    },
+    "setupCertificateHint": {
+        "message": "Jika server memakai sertifikatnya sendiri, buka dulu alamat ini di tab dan terima sertifikatnya."
+    },
+    "setupDenied": {
+        "message": "Server menolak komputer ini"
+    },
+    "setupDeniedHint": {
+        "message": "Di Transmission, tambahkan alamat IP komputer ini ke daftar putih akses jarak jauh, lalu coba lagi."
+    },
+    "setupHostRefused": {
+        "message": "Server menolak nama ini"
+    },
+    "setupHostRefusedHint": {
+        "message": "Gunakan alamat IP-nya, atau tambahkan nama ini ke daftar putih host Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Ini bukan Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Ada yang merespons di alamat ini, tetapi bukan Transmission. Periksa port dan jalurnya."
+    },
+    "setupWrongAccount": {
+        "message": "Nama pengguna atau kata sandi salah"
+    },
+    "setupWrongAccountHint": {
+        "message": "Gunakan yang dipilih di Transmission untuk akses jarak jauh."
+    },
+    "setupBackupFailed": {
+        "message": "Cadangan online tidak dapat disimpan. Anda dapat mencoba lagi di pengaturan."
     }
 }

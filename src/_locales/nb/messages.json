@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Forhold"
     },
-    "OV_COL_AVAIL": {
-        "message": "Tilgjengelighet"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Tilgj."
-    },
     "OV_COL_LABEL": {
         "message": "Etikett"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inaktive"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Ingen etikett"
     },
     "OV_FL_CHECKED": {
         "message": "Sjekket"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Slett .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Slett data"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Slett .torrent + data"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Lukk"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Er du sikker på at du vil fjerne den valgte torrenten?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Er du sikker på at du vil fjerne de %d valgte torrentene?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Er du sikker på at du vil fjerne den valgte torrenten OG slette alle nedlastede data?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Er du sikker på at du vil fjerne de %d valgte torrentene OG slette alle nedlastede data?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nei"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Avbryt"
     },
     "DLG_BTN_APPLY": {
         "message": "Bruk"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Lim inn en torrent-URL"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Brukernavn"
@@ -239,20 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Klient"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Skriv inn den nye etiketten for den valgte torrenten"
     },
     "defaultPath": {
         "message": "Standardmappe"
     },
     "add": {
         "message": "Legg til"
-    },
-    "available": {
-        "message": "Tilgjengelig"
     },
     "up": {
         "message": "Opp"
@@ -272,11 +233,14 @@
     "fileSizeError": {
         "message": "Filen er for stor"
     },
+    "privateRedirect": {
+        "message": "Lenken fører til en adresse på et privat nettverk og ble derfor ikke fulgt."
+    },
+    "backupTooBig": {
+        "message": "Denne sikkerhetskopien er for stor for nettleserens nettlagring. Den som fantes fra før, ble beholdt."
+    },
     "addInTorrentClient": {
         "message": "Legg til i Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Torrentfilen finnes sannsynligvis allerede!"
     },
     "currentDirectory": {
         "message": "Gjeldende mappe"
@@ -429,7 +393,7 @@
         "message": "Ikonmerke-farge"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnetlenke"
     },
     "copy": {
         "message": "Kopier"
@@ -451,12 +415,6 @@
     },
     "themeDark": {
         "message": "Mørkt"
-    },
-    "configureClient": {
-        "message": "Konfigurer Transmission"
-    },
-    "configureClientHint": {
-        "message": "Konfigurer Transmission-servertilkoblingen for å komme i gang."
     },
     "openOptions": {
         "message": "Åpne innstillinger"
@@ -668,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackere"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seedegrenser"
-    },
     "DT_COMMENT": {
         "message": "Kommentar"
     },
@@ -695,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Web-seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Nivå"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seedere"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Trackerliste"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Én URL per linje, tom linje mellom nivåer"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modus for delingsforhold"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Grense for delingsforhold"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modus for inaktiv seeding"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Grense for inaktiv seeding (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Bruk globale innstillinger"
@@ -736,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Ubegrenset"
-    },
-    "DT_APPLY": {
-        "message": "Bruk"
     },
     "OV_COL_ACTIVITY": {
         "message": "Sist aktiv"
@@ -787,15 +715,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Opplastingsgrense"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Følger øktgrensene"
-    },
-    "DT_ENABLED": {
-        "message": "Aktivert"
-    },
-    "DT_DISABLED": {
-        "message": "Deaktivert"
     },
     "DT_ETA_IDLE": {
         "message": "Tidsgrense for inaktivitet"
@@ -884,9 +803,6 @@
     },
     "defaultTrackers": {
         "message": "Standardsporere"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Båndbredde"
     },
     "DT_PEER_LIMIT": {
         "message": "Maksimalt antall peers"
@@ -1560,5 +1476,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Én gang for hver grense"
+    },
+    "torrentAddress": {
+        "message": "Adressen til torrentfilen eller magnetlenke"
+    },
+    "labelsHint": {
+        "message": "Atskilt med komma"
+    },
+    "removeOne": {
+        "message": "Fjerne torrenten?"
+    },
+    "removeMany": {
+        "message": "Fjerne torrentene?"
+    },
+    "removeDataOne": {
+        "message": "Fjerne torrenten og filene?"
+    },
+    "removeDataMany": {
+        "message": "Fjerne torrentene og filene?"
+    },
+    "removeKeepsData": {
+        "message": "De nedlastede filene blir på serveren."
+    },
+    "removeErasesData": {
+        "message": "Alle nedlastede data slettes fra serveren."
+    },
+    "folder": {
+        "message": "Mappe"
+    },
+    "groupTransfer": {
+        "message": "Overføring"
+    },
+    "groupDates": {
+        "message": "Datoer"
+    },
+    "groupContent": {
+        "message": "Innhold"
+    },
+    "groupSpeed": {
+        "message": "Hastighet og tilkoblinger"
+    },
+    "partOf": {
+        "message": "$part$ av $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Skal lastes ned"
+    },
+    "noMatchingFiles": {
+        "message": "Ingen fil samsvarer"
+    },
+    "mixedPriority": {
+        "message": "Blandet"
+    },
+    "setupBackupTitle": {
+        "message": "Gjenopprette innstillingene dine?"
+    },
+    "setupBackupHint": {
+        "message": "Nettleseren har en sikkerhetskopi av denne utvidelsen på nett. Du kan fortsette der du slapp."
+    },
+    "setupBackupServer": {
+        "message": "Serveren din, med brukernavn og passord"
+    },
+    "setupBackupPrefs": {
+        "message": "Dine preferanser"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Visning, varsler, hurtigmeny og mapper"
+    },
+    "setupManual": {
+        "message": "Sett opp manuelt"
+    },
+    "setupStepBackup": {
+        "message": "Din sikkerhetskopi"
+    },
+    "setupStepAddress": {
+        "message": "Adresse"
+    },
+    "setupStepReady": {
+        "message": "Klart"
+    },
+    "setupAddressTitle": {
+        "message": "Hvor er serveren din?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission må kjøre, med fjerntilgang slått på."
+    },
+    "setupAddressLabel": {
+        "message": "Adressen til Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Lim inn adressen du åpner i nettleseren for å se Transmission. Port og sti blir funnet automatisk."
+    },
+    "setupContinue": {
+        "message": "Fortsett"
+    },
+    "setupBack": {
+        "message": "Tilbake"
+    },
+    "setupConnecting": {
+        "message": "Kobler til…"
+    },
+    "setupConnect": {
+        "message": "Koble til"
+    },
+    "setupAccountTitle": {
+        "message": "Serveren din er beskyttet"
+    },
+    "setupAccountHint": {
+        "message": "$server$ ber om brukernavnet og passordet til Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Du er tilkoblet"
+    },
+    "setupReadyHint": {
+        "message": "$server$ svarer. Velg hvordan torrentene vises. Du kan endre det senere.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Behold en sikkerhetskopi på nett"
+    },
+    "setupKeepBackupHint": {
+        "message": "Innstillingene dine, også passordet, lagres i nettleserkontoen din for de andre datamaskinene dine."
+    },
+    "setupOpenList": {
+        "message": "Se torrentene mine"
+    },
+    "setupUnreachable": {
+        "message": "Ingen svar på denne adressen"
+    },
+    "setupUnreachableHint": {
+        "message": "Sjekk adressen og porten, og at Transmission kjører."
+    },
+    "setupCertificateHint": {
+        "message": "Hvis serveren bruker sitt eget sertifikat, må du først åpne adressen i en fane og godta det."
+    },
+    "setupDenied": {
+        "message": "Serveren avviser denne datamaskinen"
+    },
+    "setupDeniedHint": {
+        "message": "Legg til IP-adressen til denne datamaskinen i hvitelisten for fjerntilgang i Transmission, og prøv igjen."
+    },
+    "setupHostRefused": {
+        "message": "Serveren avviser dette navnet"
+    },
+    "setupHostRefusedHint": {
+        "message": "Bruk IP-adressen i stedet, eller legg navnet til i hvitelisten for verter i Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Dette er ikke Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Noe svarer på denne adressen, men det er ikke Transmission. Sjekk porten og stien."
+    },
+    "setupWrongAccount": {
+        "message": "Feil brukernavn eller passord"
+    },
+    "setupWrongAccountHint": {
+        "message": "Bruk dem som er valgt i Transmission for fjerntilgang."
+    },
+    "setupBackupFailed": {
+        "message": "Sikkerhetskopien kunne ikke lagres på nett. Du kan prøve igjen i innstillingene."
     }
 }

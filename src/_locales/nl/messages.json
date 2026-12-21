@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Ratio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Beschikbaarheid"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Besch."
-    },
     "OV_COL_LABEL": {
         "message": "Label"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Inactief"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Geen label"
     },
     "OV_FL_CHECKED": {
         "message": "Gecontroleerd"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": ".torrent verwijderen"
     },
-    "ML_DELETE_DATA": {
-        "message": "Data verwijderen"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent + data verwijderen"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Sluiten"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Weet u zeker dat u de geselecteerde torrent wilt verwijderen?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Weet u zeker dat u de %d geselecteerde torrents wilt verwijderen?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Weet u zeker dat u de geselecteerde torrent EN alle gedownloade data wilt verwijderen?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Weet u zeker dat u de %d geselecteerde torrents EN alle gedownloade data wilt verwijderen?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Ja"
-    },
-    "DLG_BTN_NO": {
-        "message": "Nee"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Annuleren"
     },
     "DLG_BTN_APPLY": {
         "message": "Toepassen"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Plak een torrent URL"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Gebruikersnaam"
@@ -239,20 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Client"
+    },
     "PRS_COL_PORT": {
         "message": "Poort"
-    },
-    "enterNewLabel": {
-        "message": "Voer het nieuwe label in voor de geselecteerde torrent"
     },
     "defaultPath": {
         "message": "Standaardmap"
     },
     "add": {
         "message": "Toevoegen"
-    },
-    "available": {
-        "message": "Beschikbaar"
     },
     "up": {
         "message": "Omhoog"
@@ -272,11 +233,14 @@
     "fileSizeError": {
         "message": "Bestand is te groot"
     },
+    "privateRedirect": {
+        "message": "De link leidt naar een adres in een privénetwerk en is daarom niet gevolgd."
+    },
+    "backupTooBig": {
+        "message": "Deze back-up is te groot voor de online opslag van de browser. De bestaande is bewaard."
+    },
     "addInTorrentClient": {
         "message": "Toevoegen aan Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Torrentbestand bestaat waarschijnlijk al!"
     },
     "currentDirectory": {
         "message": "Huidige map"
@@ -429,7 +393,7 @@
         "message": "Badge-kleur icoon"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnetlink"
     },
     "copy": {
         "message": "Kopiëren"
@@ -451,12 +415,6 @@
     },
     "themeDark": {
         "message": "Donker"
-    },
-    "configureClient": {
-        "message": "Transmission configureren"
-    },
-    "configureClientHint": {
-        "message": "Configureer uw Transmission-serververbinding om te beginnen."
     },
     "openOptions": {
         "message": "Instellingen openen"
@@ -668,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Seedlimieten"
-    },
     "DT_COMMENT": {
         "message": "Opmerking"
     },
@@ -695,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Webseeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Tier"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Trackerlijst"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Eén URL per regel, lege regel tussen tiers"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Seedratiomodus"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Seedratiolimiet"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modus inactief seeden"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Inactiviteitslimiet seeden (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Algemene instellingen gebruiken"
@@ -736,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Onbeperkt"
-    },
-    "DT_APPLY": {
-        "message": "Toepassen"
     },
     "OV_COL_ACTIVITY": {
         "message": "Laatst actief"
@@ -787,15 +715,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Uploadlimiet"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Volgt sessielimieten"
-    },
-    "DT_ENABLED": {
-        "message": "Ingeschakeld"
-    },
-    "DT_DISABLED": {
-        "message": "Uitgeschakeld"
     },
     "DT_ETA_IDLE": {
         "message": "Inactiviteits-time-out"
@@ -884,9 +803,6 @@
     },
     "defaultTrackers": {
         "message": "Standaardtrackers"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bandbreedte"
     },
     "DT_PEER_LIMIT": {
         "message": "Maximum aantal peers"
@@ -1560,5 +1476,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Eén keer per grens"
+    },
+    "torrentAddress": {
+        "message": "Adres van het torrentbestand of magnetlink"
+    },
+    "labelsHint": {
+        "message": "Gescheiden door komma's"
+    },
+    "removeOne": {
+        "message": "Torrent verwijderen?"
+    },
+    "removeMany": {
+        "message": "Torrents verwijderen?"
+    },
+    "removeDataOne": {
+        "message": "Torrent en bestanden verwijderen?"
+    },
+    "removeDataMany": {
+        "message": "Torrents en hun bestanden verwijderen?"
+    },
+    "removeKeepsData": {
+        "message": "De gedownloade bestanden blijven op de server."
+    },
+    "removeErasesData": {
+        "message": "Alle gedownloade gegevens worden van de server gewist."
+    },
+    "folder": {
+        "message": "Map"
+    },
+    "groupTransfer": {
+        "message": "Overdracht"
+    },
+    "groupDates": {
+        "message": "Datums"
+    },
+    "groupContent": {
+        "message": "Inhoud"
+    },
+    "groupSpeed": {
+        "message": "Snelheid en verbindingen"
+    },
+    "partOf": {
+        "message": "$part$ van $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "Te downloaden"
+    },
+    "noMatchingFiles": {
+        "message": "Geen bestand gevonden"
+    },
+    "mixedPriority": {
+        "message": "Gemengd"
+    },
+    "setupBackupTitle": {
+        "message": "Uw instellingen herstellen?"
+    },
+    "setupBackupHint": {
+        "message": "Uw browser bewaart een online back-up van deze extensie. U kunt verdergaan waar u gebleven was."
+    },
+    "setupBackupServer": {
+        "message": "Uw server, met gebruikersnaam en wachtwoord"
+    },
+    "setupBackupPrefs": {
+        "message": "Uw voorkeuren"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Weergave, meldingen, contextmenu en mappen"
+    },
+    "setupManual": {
+        "message": "Handmatig instellen"
+    },
+    "setupStepBackup": {
+        "message": "Uw back-up"
+    },
+    "setupStepAddress": {
+        "message": "Adres"
+    },
+    "setupStepReady": {
+        "message": "Klaar"
+    },
+    "setupAddressTitle": {
+        "message": "Waar is uw server?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission moet actief zijn, met toegang op afstand ingeschakeld."
+    },
+    "setupAddressLabel": {
+        "message": "Adres van Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Plak het adres dat u in uw browser opent om Transmission te zien. De poort en het pad worden vanzelf herkend."
+    },
+    "setupContinue": {
+        "message": "Doorgaan"
+    },
+    "setupBack": {
+        "message": "Terug"
+    },
+    "setupConnecting": {
+        "message": "Verbinden…"
+    },
+    "setupConnect": {
+        "message": "Verbinden"
+    },
+    "setupAccountTitle": {
+        "message": "Uw server is beveiligd"
+    },
+    "setupAccountHint": {
+        "message": "$server$ vraagt om de gebruikersnaam en het wachtwoord van Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "U bent verbonden"
+    },
+    "setupReadyHint": {
+        "message": "$server$ antwoordt. Kies hoe uw torrents worden getoond; u kunt dit later wijzigen.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Een online back-up bewaren"
+    },
+    "setupKeepBackupHint": {
+        "message": "Uw instellingen, inclusief wachtwoord, worden in uw browseraccount opgeslagen voor uw andere computers."
+    },
+    "setupOpenList": {
+        "message": "Mijn torrents bekijken"
+    },
+    "setupUnreachable": {
+        "message": "Geen antwoord op dit adres"
+    },
+    "setupUnreachableHint": {
+        "message": "Controleer het adres en de poort, en of Transmission actief is."
+    },
+    "setupCertificateHint": {
+        "message": "Gebruikt uw server een eigen certificaat, open dit adres dan eerst in een tabblad en accepteer het."
+    },
+    "setupDenied": {
+        "message": "De server weigert deze computer"
+    },
+    "setupDeniedHint": {
+        "message": "Voeg in Transmission het IP-adres van deze computer toe aan de whitelist voor toegang op afstand en probeer het opnieuw."
+    },
+    "setupHostRefused": {
+        "message": "De server weigert deze naam"
+    },
+    "setupHostRefusedHint": {
+        "message": "Gebruik het IP-adres, of voeg de naam toe aan de host-whitelist van Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Dit is niet Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Er antwoordt iets op dit adres, maar het is niet Transmission. Controleer de poort en het pad."
+    },
+    "setupWrongAccount": {
+        "message": "Onjuiste gebruikersnaam of wachtwoord"
+    },
+    "setupWrongAccountHint": {
+        "message": "Gebruik de gegevens die in Transmission voor toegang op afstand zijn gekozen."
+    },
+    "setupBackupFailed": {
+        "message": "De online back-up kon niet worden opgeslagen. U kunt het opnieuw proberen in de instellingen."
     }
 }

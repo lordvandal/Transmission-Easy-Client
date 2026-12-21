@@ -1,7 +1,8 @@
 import type { FormEvent } from 'react';
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { observer } from 'mobx-react';
 import Dialog from './Dialog';
+import DialogSubject from './DialogSubject';
 import { useDialogClose } from '../../hooks/useDialogClose';
 import showError from '../../tools/showError';
 import { getMessage } from '../../tools/i18n';
@@ -9,6 +10,7 @@ import { getMessage } from '../../tools/i18n';
 interface CopyMagnetUrlDialogStore {
   close: () => void;
   magnetLink: string;
+  torrentIds: number[];
 }
 
 interface CopyMagnetUrlDialogProps {
@@ -17,6 +19,9 @@ interface CopyMagnetUrlDialogProps {
 
 const CopyMagnetUrlDialog = observer(({ dialogStore }: CopyMagnetUrlDialogProps) => {
   const handleClose = useDialogClose(dialogStore);
+  // A second Enter or click while the first copy lands would close a window
+  // already gone
+  const copying = useRef(false);
 
   const handleSubmit = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -37,9 +42,12 @@ const CopyMagnetUrlDialog = observer(({ dialogStore }: CopyMagnetUrlDialogProps)
         showError(getMessage('OV_FL_ERROR') || 'Copy failed', new Error('Clipboard unavailable'));
         return;
       }
+      if (copying.current) return;
+      copying.current = true;
       navigator.clipboard.writeText(magnetLink).then(
         () => dialogStore.close(),
         (err) => {
+          copying.current = false;
           showError(getMessage('OV_FL_ERROR') || 'Copy failed', err as Error);
           magnetLinkInput.select();
         }
@@ -49,19 +57,28 @@ const CopyMagnetUrlDialog = observer(({ dialogStore }: CopyMagnetUrlDialogProps)
   );
 
   return (
-    <Dialog onClose={handleClose}>
-      <div className="nf-notifi">
-        <form onSubmit={handleSubmit}>
-          <div className="nf-subItem">
-            <label>{getMessage('magnetUri')}</label>
-            <input type="text" name="magnetLink" defaultValue={dialogStore.magnetLink} />
+    <Dialog onClose={handleClose} title={getMessage('magnetUri')}>
+      <form onSubmit={handleSubmit}>
+        <div className="dialog-main">
+          <DialogSubject torrentIds={dialogStore.torrentIds} />
+          <div className="dialog-field">
+            <input
+              type="text"
+              name="magnetLink"
+              aria-label={getMessage('magnetUri')}
+              defaultValue={dialogStore.magnetLink}
+            />
           </div>
-          <div className="nf-subItem">
-            <input type="submit" value={getMessage('copy')} autoFocus />
-            <input onClick={handleClose} type="button" value={getMessage('DLG_BTN_CLOSE')} />
-          </div>
-        </form>
-      </div>
+        </div>
+        <div className="dialog-foot">
+          <button type="button" onClick={handleClose}>
+            {getMessage('DLG_BTN_CLOSE')}
+          </button>
+          <button type="submit" className="primary" data-autofocus>
+            {getMessage('copy')}
+          </button>
+        </div>
+      </form>
     </Dialog>
   );
 });

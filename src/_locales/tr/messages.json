@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Oran"
     },
-    "OV_COL_AVAIL": {
-        "message": "Erişilebilirlik"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Eriş."
-    },
     "OV_COL_LABEL": {
         "message": "Etiket"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Pasif"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Etiketsiz"
     },
     "OV_FL_CHECKED": {
         "message": "Kontrol edildi"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": ".torrent sil"
     },
-    "ML_DELETE_DATA": {
-        "message": "Verileri sil"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": ".torrent + verileri sil"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Kapat"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Seçili torrenti kaldırmak istediğinizden emin misiniz?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Seçili %d torrenti kaldırmak istediğinizden emin misiniz?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Seçili torrenti kaldırmak VE tüm indirilen verileri silmek istediğinizden emin misiniz?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Seçili %d torrenti kaldırmak VE tüm indirilen verileri silmek istediğinizden emin misiniz?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Evet"
-    },
-    "DLG_BTN_NO": {
-        "message": "Hayır"
-    },
     "DLG_BTN_CANCEL": {
         "message": "İptal"
     },
     "DLG_BTN_APPLY": {
         "message": "Uygula"
-    },
-    "DLG_BTN_OK": {
-        "message": "Tamam"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Torrent URL'si yapıştır"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Kullanıcı adı"
@@ -239,20 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "İstemci"
+    },
     "PRS_COL_PORT": {
         "message": "Port"
-    },
-    "enterNewLabel": {
-        "message": "Seçili torrent için yeni etiket girin"
     },
     "defaultPath": {
         "message": "Varsayılan klasör"
     },
     "add": {
         "message": "Ekle"
-    },
-    "available": {
-        "message": "Erişilebilir"
     },
     "up": {
         "message": "Yukarı"
@@ -272,11 +233,14 @@
     "fileSizeError": {
         "message": "Dosya çok büyük"
     },
+    "privateRedirect": {
+        "message": "Bağlantı özel bir ağdaki bir adrese gidiyor, bu yüzden izlenmedi."
+    },
+    "backupTooBig": {
+        "message": "Bu yedek, tarayıcının çevrim içi depolama alanı için çok büyük. Mevcut yedek korundu."
+    },
     "addInTorrentClient": {
         "message": "Transmission'a ekle"
-    },
-    "torrentFileExists": {
-        "message": "Torrent dosyası muhtemelen zaten mevcut!"
     },
     "currentDirectory": {
         "message": "Mevcut klasör"
@@ -429,7 +393,7 @@
         "message": "Simge rozet rengi"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet bağlantısı"
     },
     "copy": {
         "message": "Kopyala"
@@ -451,12 +415,6 @@
     },
     "themeDark": {
         "message": "Koyu"
-    },
-    "configureClient": {
-        "message": "Transmission'ı yapılandır"
-    },
-    "configureClientHint": {
-        "message": "Başlamak için Transmission sunucu bağlantınızı yapılandırın."
     },
     "openOptions": {
         "message": "Ayarları aç"
@@ -668,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker'lar"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Paylaşım Sınırları"
-    },
     "DT_COMMENT": {
         "message": "Yorum"
     },
@@ -695,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seed'ler"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Katman"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seed"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peer"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Durum"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker Listesi"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Her satıra bir URL, katmanlar arasına boş satır"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Paylaşım Oranı Modu"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Paylaşım Oranı Sınırı"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Boşta Paylaşım Modu"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Boşta Paylaşım Sınırı (dk)"
     },
     "DT_USE_GLOBAL": {
         "message": "Genel Ayarları Kullan"
@@ -736,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Sınırsız"
-    },
-    "DT_APPLY": {
-        "message": "Uygula"
     },
     "OV_COL_ACTIVITY": {
         "message": "Son Etkinlik"
@@ -787,15 +715,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Yükleme Sınırı"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Oturum Sınırlarına Uyar"
-    },
-    "DT_ENABLED": {
-        "message": "Etkin"
-    },
-    "DT_DISABLED": {
-        "message": "Devre dışı"
     },
     "DT_ETA_IDLE": {
         "message": "Boşta Kalma Süresi"
@@ -884,9 +803,6 @@
     },
     "defaultTrackers": {
         "message": "Varsayılan izleyiciler"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Bant genişliği"
     },
     "DT_PEER_LIMIT": {
         "message": "En fazla eş sayısı"
@@ -1560,5 +1476,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Her sınır için bir kez"
+    },
+    "torrentAddress": {
+        "message": "Torrent dosyasının adresi veya magnet bağlantısı"
+    },
+    "labelsHint": {
+        "message": "Virgülle ayrılmış"
+    },
+    "removeOne": {
+        "message": "Torrent kaldırılsın mı?"
+    },
+    "removeMany": {
+        "message": "Torrentler kaldırılsın mı?"
+    },
+    "removeDataOne": {
+        "message": "Torrent ve dosyaları kaldırılsın mı?"
+    },
+    "removeDataMany": {
+        "message": "Torrentler ve dosyaları kaldırılsın mı?"
+    },
+    "removeKeepsData": {
+        "message": "İndirilen dosyalar sunucuda kalır."
+    },
+    "removeErasesData": {
+        "message": "İndirilen tüm veriler sunucudan silinir."
+    },
+    "folder": {
+        "message": "Klasör"
+    },
+    "groupTransfer": {
+        "message": "Aktarım"
+    },
+    "groupDates": {
+        "message": "Tarihler"
+    },
+    "groupContent": {
+        "message": "İçerik"
+    },
+    "groupSpeed": {
+        "message": "Hız ve bağlantılar"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "İndirilecek"
+    },
+    "noMatchingFiles": {
+        "message": "Eşleşen dosya yok"
+    },
+    "mixedPriority": {
+        "message": "Karışık"
+    },
+    "setupBackupTitle": {
+        "message": "Ayarlarınız geri yüklensin mi?"
+    },
+    "setupBackupHint": {
+        "message": "Tarayıcınızda bu uzantının çevrimiçi bir yedeği var. Tam kaldığınız yerden devam edebilirsiniz."
+    },
+    "setupBackupServer": {
+        "message": "Sunucunuz, kullanıcı adı ve parolasıyla"
+    },
+    "setupBackupPrefs": {
+        "message": "Tercihleriniz"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Görünüm, bildirimler, sağ tık menüsü ve klasörler"
+    },
+    "setupManual": {
+        "message": "Elle ayarla"
+    },
+    "setupStepBackup": {
+        "message": "Yedeğiniz"
+    },
+    "setupStepAddress": {
+        "message": "Adres"
+    },
+    "setupStepReady": {
+        "message": "Hazır"
+    },
+    "setupAddressTitle": {
+        "message": "Sunucunuz nerede?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission çalışıyor ve uzaktan erişim açık olmalıdır."
+    },
+    "setupAddressLabel": {
+        "message": "Transmission adresi"
+    },
+    "setupAddressHint": {
+        "message": "Transmission'ı görmek için tarayıcınızda açtığınız adresi yapıştırın. Bağlantı noktası ve yol kendiliğinden bulunur."
+    },
+    "setupContinue": {
+        "message": "Devam"
+    },
+    "setupBack": {
+        "message": "Geri"
+    },
+    "setupConnecting": {
+        "message": "Bağlanıyor…"
+    },
+    "setupConnect": {
+        "message": "Bağlan"
+    },
+    "setupAccountTitle": {
+        "message": "Sunucunuz korumalı"
+    },
+    "setupAccountHint": {
+        "message": "$server$, Transmission kullanıcı adını ve parolasını istiyor.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Bağlandınız"
+    },
+    "setupReadyHint": {
+        "message": "$server$ yanıt veriyor. Torrentlerinizin nasıl gösterileceğini seçin; sonra değiştirebilirsiniz.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Çevrimiçi yedek tut"
+    },
+    "setupKeepBackupHint": {
+        "message": "Ayarlarınız, parola dahil, diğer bilgisayarlarınız için tarayıcı hesabınıza kaydedilir."
+    },
+    "setupOpenList": {
+        "message": "Torrentlerimi göster"
+    },
+    "setupUnreachable": {
+        "message": "Bu adresten yanıt yok"
+    },
+    "setupUnreachableHint": {
+        "message": "Adresi, bağlantı noktasını ve Transmission'ın çalıştığını kontrol edin."
+    },
+    "setupCertificateHint": {
+        "message": "Sunucunuz kendi sertifikasını kullanıyorsa önce bu adresi bir sekmede açıp sertifikayı kabul edin."
+    },
+    "setupDenied": {
+        "message": "Sunucu bu bilgisayarı reddediyor"
+    },
+    "setupDeniedHint": {
+        "message": "Transmission'da bu bilgisayarın IP adresini uzaktan erişim izin listesine ekleyin, sonra yeniden deneyin."
+    },
+    "setupHostRefused": {
+        "message": "Sunucu bu adı reddediyor"
+    },
+    "setupHostRefusedHint": {
+        "message": "Bunun yerine IP adresini kullanın ya da adı Transmission'ın ana bilgisayar izin listesine ekleyin."
+    },
+    "setupNotTransmission": {
+        "message": "Bu, Transmission değil"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Bu adreste bir şey yanıt veriyor ama Transmission değil. Bağlantı noktasını ve yolu kontrol edin."
+    },
+    "setupWrongAccount": {
+        "message": "Kullanıcı adı veya parola yanlış"
+    },
+    "setupWrongAccountHint": {
+        "message": "Transmission'da uzaktan erişim için seçilenleri kullanın."
+    },
+    "setupBackupFailed": {
+        "message": "Çevrimiçi yedek kaydedilemedi. Ayarlardan yeniden deneyebilirsiniz."
     }
 }

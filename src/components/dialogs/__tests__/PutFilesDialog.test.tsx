@@ -152,7 +152,7 @@ describe('PutFilesDialog — waiting for the transfer', () => {
     // Disabling every control dropped focus to <body>, and the tab trap then
     // walked the page behind the modal.
     open();
-    const buttons = Array.from(document.querySelectorAll('input'));
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.dialog-foot button'));
     const cancel = buttons.find((b) => b.type === 'button');
     const ok = buttons.find((b) => b.type === 'submit');
 
@@ -246,7 +246,7 @@ describe('PutFilesDialog — choosing a folder', () => {
   it('sends to the chosen folder’s path', () => {
     open();
     fireEvent.change(document.querySelector('select[name="directory"]') as HTMLSelectElement, {
-      target: { value: '1' },
+      target: { value: 'path:/mnt/series' },
     });
     submit();
 

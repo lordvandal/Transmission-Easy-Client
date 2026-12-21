@@ -2,29 +2,10 @@ import type { Instance } from 'mobx-state-tree';
 import { getPropertyMembers, getSnapshot, resolveIdentifier, types, cast } from 'mobx-state-tree';
 import { storageSet } from '../tools/chromeStorage';
 import getLogger from '../tools/getLogger';
+import { buildServerUrl } from '../tools/serverUrl';
 import { BG_UPDATE_INTERVAL, UI_UPDATE_INTERVAL } from '../constants';
 
 const logger = getLogger('ConfigStore');
-
-/**
- * Builds the daemon URL without Node's `url` module: importing it pulled qs and
- * punycode into both shipped bundles, whose Function-constructor calls make
- * every AMO review flag the add-on for eval usage.
- */
-function buildServerUrl(ssl: boolean, hostname: string, port: number, pathname: string): string {
-  const protocol = ssl ? 'https' : 'http';
-  // IPv6 literals are stored unbracketed (the RPC transport brackets them)
-  const host = hostname.includes(':') && !hostname.startsWith('[') ? `[${hostname}]` : hostname;
-  let path = pathname || '';
-  if (path && !path.startsWith('/')) {
-    path = `/${path}`;
-  }
-  // '#' or '?' in a configured path would end the path component and turn the
-  // rest into a fragment or a query, so the request went somewhere else
-  // entirely. Node's url.format escaped these; hand-building has to as well.
-  path = path.replace(/#/g, '%23').replace(/\?/g, '%3F');
-  return `${protocol}://${host}:${port}${path}`;
-}
 
 interface ColumnDef {
   column: string;
@@ -91,12 +72,13 @@ const defaultTorrentListColumnListPopup: ColumnDef[] = [
 ];
 
 const defaultFileListColumnList: ColumnDef[] = [
-  { column: 'checkbox', display: 1, order: 0, width: 33, lang: 'selectAll' },
-  { column: 'size', display: 1, order: 1, width: 62, lang: 'FI_COL_SIZE' },
-  { column: 'downloaded', display: 1, order: 1, width: 101, lang: 'OV_COL_DOWNLOADED' },
-  { column: 'done', display: 1, order: 1, width: 100, lang: 'OV_COL_DONE' },
-  { column: 'name', display: 1, order: 1, width: 342, lang: 'FI_COL_NAME' },
-  { column: 'prio', display: 1, order: 1, width: 100, lang: 'FI_COL_PRIO' },
+  { column: 'checkbox', display: 1, order: 0, width: 34, lang: 'selectAll' },
+  // The least it is given: it takes all the room the others leave
+  { column: 'name', display: 1, order: 1, width: 260, lang: 'FI_COL_NAME' },
+  { column: 'size', display: 1, order: 1, width: 82, lang: 'FI_COL_SIZE' },
+  { column: 'downloaded', display: 1, order: 1, width: 98, lang: 'OV_COL_DOWNLOADED' },
+  { column: 'done', display: 1, order: 1, width: 98, lang: 'OV_COL_DONE' },
+  { column: 'prio', display: 1, order: 1, width: 156, lang: 'FI_COL_PRIO' },
 ];
 
 const ColumnStore = types
@@ -215,13 +197,12 @@ const ConfigStore = types
         by: types.string,
         direction: types.optional(types.number, 1),
       }),
-      { by: 'size' }
+      { by: 'name' }
     ),
 
     selectedLabel: types.optional(SelectedLabelStore, { label: 'ALL', custom: true }),
 
     detailPeerWidths: types.optional(types.frozen<Record<string, number>>(), {}),
-    detailTrackerWidths: types.optional(types.frozen<Record<string, number>>(), {}),
 
     configVersion: types.optional(types.number, 2),
   })
@@ -340,23 +321,24 @@ const ConfigStore = types
         self.detailPeerWidths = widths;
         return storageSet({ detailPeerWidths: widths });
       },
-      setDetailTrackerWidths(widths: Record<string, number>) {
-        self.detailTrackerWidths = widths;
-        return storageSet({ detailTrackerWidths: widths });
-      },
     };
   })
   .views((self) => {
     return {
       get url(): string {
-        return buildServerUrl(self.ssl, self.hostname, self.port, self.pathname);
+        return buildServerUrl(self);
       },
       get webUiUrl(): string {
         // Credentials are deliberately NOT embedded in the URL: browsers leak
         // them into DOM/history and don't apply them to the page's background
         // RPC requests. Authentication is injected as an Authorization header
         // by the background declarativeNetRequest rule (src/bg/webUiAuthRule.ts).
-        return buildServerUrl(self.ssl, self.hostname, self.port, self.webPathname);
+        return buildServerUrl({
+          ssl: self.ssl,
+          hostname: self.hostname,
+          port: self.port,
+          pathname: self.webPathname,
+        });
       },
       get activeTorrentColumns() {
         return self.isPopupMode ? self.torrentColumnsPopup : self.torrentColumns;
@@ -428,9 +410,6 @@ function moveColumn<T>(columns: T[], column: T, columnTarget: T): T[] {
 const configKeys = Object.keys(getPropertyMembers(ConfigStore).properties);
 
 export type IConfigStore = Instance<typeof ConfigStore>;
-export type IColumnStore = Instance<typeof ColumnStore>;
-export type IFolderStore = Instance<typeof FolderStore>;
-export type ISelectedLabelStore = Instance<typeof SelectedLabelStore>;
 export default ConfigStore;
 export {
   configKeys,

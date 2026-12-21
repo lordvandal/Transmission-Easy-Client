@@ -32,7 +32,7 @@ type Gecko = {
     data_collection_permissions: { required: string[] };
     update_url: string;
   };
-  gecko_android: { strict_min_version: string };
+  gecko_android?: unknown;
 };
 
 describe('transformManifest — Chrome and Opera', () => {
@@ -122,8 +122,10 @@ describe('transformManifest — Firefox', () => {
     // 140 is the first release where BOTH work: host permissions granted at
     // install (127+) and data_collection_permissions (140+).
     expect(bss.gecko.strict_min_version).toBe('140.0');
-    // Android got data_collection_permissions two releases later
-    expect(bss.gecko_android.strict_min_version).toBe('142.0');
+  });
+
+  it('is not offered on Firefox for Android, where it has never been tried', () => {
+    expect((firefox().browser_specific_settings as Gecko).gecko_android).toBeUndefined();
   });
 
   it('declares that nothing is collected — required by AMO since 2025-11', () => {

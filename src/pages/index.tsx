@@ -1,6 +1,6 @@
 import 'rc-select/assets/index.css';
 import '../assets/css/stylesheet.scss';
-import React, { Fragment, useEffect, useCallback, memo, type ReactNode } from 'react';
+import React, { Fragment, useEffect, useCallback, useState, type ReactNode } from 'react';
 import Menu from '../components/menu/Menu';
 import { observer } from 'mobx-react';
 import { autorun, reaction } from 'mobx';
@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client';
 import RootStore from '../stores/RootStore';
 import TorrentListTable from '../components/table/TorrentListTable';
 import TorrentCards from '../components/cards/TorrentCards';
+import FirstRun from './FirstRun/FirstRun';
 import FileListTable from '../components/table/FileListTable';
 import Footer from '../components/Footer';
 import Interval from '../components/Interval';
@@ -35,6 +36,10 @@ const logger = getLogger('Index');
 
 const Index = observer(() => {
   const rootStore = useRootStore();
+  // Until its last screen is left: the server is saved before that
+  const [settingUp, setSettingUp] = useState(false);
+  const unconfigured = rootStore.config?.hostname === '';
+  if (unconfigured && rootStore.isPopup && !settingUp) setSettingUp(true);
 
   useEffect(() => {
     rootStore.init();
@@ -58,21 +63,33 @@ const Index = observer(() => {
     return () => dispose();
   }, [rootStore]);
 
+  // A tab has room for the settings themselves
+  useEffect(() => {
+    if (unconfigured && !rootStore.isPopup) location.href = '/options.html#/#redirect';
+  }, [unconfigured, rootStore]);
+
   // Keyboard shortcuts
   useEffect(() => {
+    // They act on a list that is not drawn yet
+    if (settingUp) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       // Skip while TYPING — but only there. A focused checkbox (clicking a row
       // checkbox leaves focus on it) must not kill the list shortcuts, or the
       // most natural flow of all, select-then-Delete, goes dead.
       const target = e.target as HTMLElement;
       if (isTextEntry(target)) return;
-      // Enter on a focused button/link activates that control; firing the
+      // A menu, list or dialog that took the key for itself has used it up
+      if (e.defaultPrevented) return;
+      // Caps Lock makes 'a' into 'A', and Shift with it the other way round
+      const letter = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      // Enter on a focused button, link or menu item activates that control; firing the
       // start/stop shortcut at the same time acted on the whole selection
       // behind the user's back. (A focused checkbox is fine: Enter is inert
       // on checkboxes, so the shortcut may run.)
       if (
         e.key === 'Enter' &&
-        (target.closest('button, a, [role="button"]') !== null ||
+        (target.closest('button, a, [role="button"], [role^="menuitem"]') !== null ||
           (target.tagName === 'INPUT' &&
             ['button', 'submit'].includes((target as HTMLInputElement).type)))
       ) {
@@ -97,7 +114,7 @@ const Index = observer(() => {
 
       // R - Refresh. Guarded like the toolbar button: key auto-repeat used to
       // fire dozens of forced full refreshes per second.
-      if (e.key === 'r' && !e.ctrlKey && !e.metaKey && !e.repeat) {
+      if (letter === 'r' && !e.ctrlKey && !e.metaKey && !e.repeat) {
         if (rootStore.isRefreshing) return;
         rootStore.setRefreshing(true);
         report(
@@ -114,14 +131,14 @@ const Index = observer(() => {
       }
 
       // Ctrl+A - Toggle select all
-      if ((e.ctrlKey || e.metaKey) && e.key === 'a') {
+      if ((e.ctrlKey || e.metaKey) && letter === 'a') {
         e.preventDefault();
         rootStore.torrentList.toggleSelectAll();
         return;
       }
 
       // Ctrl+U - Add URL
-      if ((e.ctrlKey || e.metaKey) && e.key === 'u') {
+      if ((e.ctrlKey || e.metaKey) && letter === 'u') {
         e.preventDefault();
         rootStore.createDialog({ type: 'putUrl' });
         return;
@@ -170,7 +187,7 @@ const Index = observer(() => {
       }
 
       // Ctrl+M - Move selected torrent
-      if ((e.ctrlKey || e.metaKey) && e.key === 'm') {
+      if ((e.ctrlKey || e.metaKey) && letter === 'm') {
         e.preventDefault();
         if (rootStore.torrentList.selectedIds.length) {
           const id = rootStore.torrentList.selectedIds[0];
@@ -188,7 +205,7 @@ const Index = observer(() => {
       }
 
       // Ctrl+I - Show properties
-      if ((e.ctrlKey || e.metaKey) && e.key === 'i') {
+      if ((e.ctrlKey || e.metaKey) && letter === 'i') {
         e.preventDefault();
         if (rootStore.torrentList.selectedIds.length === 1) {
           rootStore.createDialog({
@@ -201,14 +218,14 @@ const Index = observer(() => {
 
       // Ctrl+Shift+S - Stop all. e.repeat guarded like 'r': holding the chord
       // auto-repeats, and each repeat costs an RPC plus a chained refetch.
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'S' && !e.repeat) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && letter === 's' && !e.repeat) {
         e.preventDefault();
         report(rootStore.client.torrentsStop(rootStore.client.torrentIds));
         return;
       }
 
       // Ctrl+Shift+R - Start all
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'R' && !e.repeat) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && letter === 'r' && !e.repeat) {
         e.preventDefault();
         report(rootStore.client.torrentsStart(rootStore.client.torrentIds));
         return;
@@ -217,7 +234,7 @@ const Index = observer(() => {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [rootStore]);
+  }, [rootStore, settingUp]);
 
   // Theme application
   useTheme(rootStore.config);
@@ -282,12 +299,10 @@ const Index = observer(() => {
     fileList = <FileListTable key={rootStore.fileList.id} />;
   }
 
-  const uiUpdateInterval = config.uiUpdateInterval;
+  // Above the key below: a change of language must not lose what was typed
+  if (settingUp) return <FirstRun onDone={() => setSettingUp(false)} />;
 
-  let goInOptions: ReactNode = null;
-  if (config.hostname === '') {
-    goInOptions = <GoInOptions isPopup={rootStore.isPopup} />;
-  }
+  const uiUpdateInterval = config.uiUpdateInterval;
 
   return (
     // Drawn anew in another language: not everything below is an observer
@@ -302,7 +317,6 @@ const Index = observer(() => {
       <Footer />
       {fileList}
       <Dialogs />
-      {goInOptions}
     </Fragment>
   );
 });
@@ -321,38 +335,6 @@ const Dialogs = observer(() => {
       })}
     </>
   );
-});
-
-interface GoInOptionsProps {
-  isPopup: boolean;
-}
-
-const GoInOptions = memo<GoInOptionsProps>(({ isPopup }) => {
-  const handleOpenOptions = useCallback(() => {
-    chrome.runtime.openOptionsPage();
-  }, []);
-
-  useEffect(() => {
-    // Only redirect if not in popup (e.g., opened in a tab)
-    if (!isPopup) {
-      location.href = '/options.html#/#redirect';
-    }
-  }, [isPopup]);
-
-  // In popup mode, show a message instead of redirecting
-  if (isPopup) {
-    return (
-      <div className="go-in-options">
-        <div className="go-in-options-content">
-          <h2>{getMessage('configureClient')}</h2>
-          <p>{getMessage('configureClientHint')}</p>
-          <button onClick={handleOpenOptions}>{getMessage('openOptions')}</button>
-        </div>
-      </div>
-    );
-  }
-
-  return null;
 });
 
 declare global {

@@ -17,9 +17,9 @@ interface DirectorySelectProps {
 }
 
 /**
- * Configured folders keep their index as value, which is what the dialogs
- * always read; a known directory carries its path behind this prefix, which
- * no index can start with.
+ * A folder carries its path behind this prefix, which no index can start
+ * with. Not its place in the list: the list follows the storage, and a folder
+ * taken out under an open dialog moved the next one to the place picked.
  */
 const KNOWN_PREFIX = 'path:';
 
@@ -62,8 +62,8 @@ const DirectorySelect = ({
   }
 
   return (
-    <div className="nf-subItem">
-      <label>{label || getMessage('path')}</label>
+    <label className="dialog-field">
+      <span>{label || getMessage('folder')}</span>
       <select name={name} defaultValue={defaultValue} onChange={onChange}>
         {/* This option was rendered with no text at all, and it is the
             pre-selected one in the Move dialog: the user saw a blank line
@@ -71,7 +71,7 @@ const DirectorySelect = ({
         {showCustomOption && <option value={CUSTOM_PATH_INDEX}>{getMessage('DT_CUSTOM')}</option>}
         <option value={DEFAULT_PATH_INDEX}>{getMessage('defaultPath')}</option>
         {folders.map((folder, index) => (
-          <option key={`option-${index}`} value={index}>
+          <option key={`option-${index}`} value={KNOWN_PREFIX + folder.path}>
             {folder.name || folder.path}
           </option>
         ))}
@@ -85,7 +85,7 @@ const DirectorySelect = ({
           </optgroup>
         )}
       </select>
-    </div>
+    </label>
   );
 };
 

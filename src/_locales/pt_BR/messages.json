@@ -72,13 +72,6 @@
     "OV_COL_SHARED": {
         "message": "Ratio"
     },
-    "OV_COL_AVAIL": {
-        "message": "Disponibilidade"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Disp.",
-        "originalKey": "OV_COL_AVAIL"
-    },
     "OV_COL_LABEL": {
         "message": "Categoria"
     },
@@ -117,9 +110,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Invativo"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Sem categoria"
     },
     "OV_FL_CHECKED": {
         "message": "Verificado",
@@ -183,9 +173,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Excluir .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Excluir Dados"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Excluir .torrent + Dados"
     },
@@ -211,37 +198,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Fechar"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Tem certeza que deseja excluir o torrent selecionado?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Tem certeza que deseja excluir os %d torrents selecionados?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Tem certeza que deseja excluir o torrent selecionado E apagar todos os dados baixados?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Tem certeza que deseja excluir os %d torrents selecionados E apagar todos os dados baixados?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Sim"
-    },
-    "DLG_BTN_NO": {
-        "message": "Não"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Cancelar"
     },
     "DLG_BTN_APPLY": {
         "message": "Aplicar"
-    },
-    "DLG_BTN_OK": {
-        "message": "OK"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Cole uma URL de torrent",
-        "originalKey": "Paste a torrent or feed URL",
-        "modifed": 1
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Usuário"
@@ -252,13 +213,11 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Cliente"
+    },
     "PRS_COL_PORT": {
         "message": "Porta"
-    },
-    "enterNewLabel": {
-        "message": "Informe a nova categoria para os torrent selecionado",
-        "originalKey": "OV_NEWLABEL_TEXT",
-        "modifed": 1
     },
     "defaultPath": {
         "message": "Diretório padrão",
@@ -267,10 +226,6 @@
     },
     "add": {
         "message": "Adicionar"
-    },
-    "available": {
-        "message": "Acessível",
-        "originalKey": "STATUS_REMOTE_01"
     },
     "up": {
         "message": "Subir",
@@ -296,11 +251,14 @@
     "fileSizeError": {
         "message": "Arquivo é muito grande"
     },
+    "privateRedirect": {
+        "message": "O link leva a um endereço de uma rede privada, por isso não foi seguido."
+    },
+    "backupTooBig": {
+        "message": "Este backup é grande demais para o armazenamento online do navegador. O que já existia foi mantido."
+    },
     "addInTorrentClient": {
         "message": "Adicionar no Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Provavelmente, o arquivo torrent já existe!"
     },
     "currentDirectory": {
         "message": "Diretório atual"
@@ -454,7 +412,7 @@
         "message": "Cor do emblema"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Link magnet"
     },
     "copy": {
         "message": "Copiar"
@@ -476,12 +434,6 @@
     },
     "themeDark": {
         "message": "Escuro"
-    },
-    "configureClient": {
-        "message": "Configurar Transmission"
-    },
-    "configureClientHint": {
-        "message": "Por favor, configure a conexão com seu servidor Transmission para começar."
     },
     "openOptions": {
         "message": "Abrir configurações"
@@ -693,9 +645,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Trackers"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Limites de envio"
-    },
     "DT_COMMENT": {
         "message": "Comentário"
     },
@@ -720,38 +669,14 @@
     "DT_WEBSEEDS": {
         "message": "Web Seeds"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Camada"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Seeds"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Peers"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Status"
     },
     "DT_TRACKER_LIST": {
         "message": "Lista de trackers"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Uma URL por linha, linha em branco entre camadas"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Modo de ratio de envio"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Limite de ratio de envio"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Modo de envio inativo"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Limite de inatividade de envio (min)"
     },
     "DT_USE_GLOBAL": {
         "message": "Usar configurações globais"
@@ -761,9 +686,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Ilimitado"
-    },
-    "DT_APPLY": {
-        "message": "Aplicar"
     },
     "OV_COL_ACTIVITY": {
         "message": "Última atividade"
@@ -812,15 +734,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Limite de upload"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Respeita os limites da sessão"
-    },
-    "DT_ENABLED": {
-        "message": "Ativado"
-    },
-    "DT_DISABLED": {
-        "message": "Desativado"
     },
     "DT_ETA_IDLE": {
         "message": "Tempo limite de inatividade"
@@ -909,9 +822,6 @@
     },
     "defaultTrackers": {
         "message": "Rastreadores padrão"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Largura de banda"
     },
     "DT_PEER_LIMIT": {
         "message": "Máximo de pares"
@@ -1585,5 +1495,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Uma vez para cada limite"
+    },
+    "torrentAddress": {
+        "message": "Endereço do arquivo torrent ou link magnet"
+    },
+    "labelsHint": {
+        "message": "Separadas por vírgulas"
+    },
+    "removeOne": {
+        "message": "Remover o torrent?"
+    },
+    "removeMany": {
+        "message": "Remover os torrents?"
+    },
+    "removeDataOne": {
+        "message": "Remover o torrent e seus arquivos?"
+    },
+    "removeDataMany": {
+        "message": "Remover os torrents e seus arquivos?"
+    },
+    "removeKeepsData": {
+        "message": "Os arquivos baixados permanecem no servidor."
+    },
+    "removeErasesData": {
+        "message": "Todos os dados baixados serão apagados do servidor."
+    },
+    "folder": {
+        "message": "Pasta"
+    },
+    "groupTransfer": {
+        "message": "Transferência"
+    },
+    "groupDates": {
+        "message": "Datas"
+    },
+    "groupContent": {
+        "message": "Conteúdo"
+    },
+    "groupSpeed": {
+        "message": "Velocidade e conexões"
+    },
+    "partOf": {
+        "message": "$part$ de $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "A baixar"
+    },
+    "noMatchingFiles": {
+        "message": "Nenhum arquivo corresponde"
+    },
+    "mixedPriority": {
+        "message": "Mista"
+    },
+    "setupBackupTitle": {
+        "message": "Restaurar suas configurações?"
+    },
+    "setupBackupHint": {
+        "message": "Seu navegador guarda um backup on-line desta extensão. Você pode continuar exatamente de onde parou."
+    },
+    "setupBackupServer": {
+        "message": "Seu servidor, com usuário e senha"
+    },
+    "setupBackupPrefs": {
+        "message": "Suas preferências"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Exibição, notificações, menu de contexto e pastas"
+    },
+    "setupManual": {
+        "message": "Configurar manualmente"
+    },
+    "setupStepBackup": {
+        "message": "Seu backup"
+    },
+    "setupStepAddress": {
+        "message": "Endereço"
+    },
+    "setupStepReady": {
+        "message": "Tudo pronto"
+    },
+    "setupAddressTitle": {
+        "message": "Onde está seu servidor?"
+    },
+    "setupAddressIntro": {
+        "message": "O Transmission precisa estar em execução, com o acesso remoto ativado."
+    },
+    "setupAddressLabel": {
+        "message": "Endereço do Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Cole o endereço que você abre no navegador para ver o Transmission. A porta e o caminho são reconhecidos automaticamente."
+    },
+    "setupContinue": {
+        "message": "Continuar"
+    },
+    "setupBack": {
+        "message": "Voltar"
+    },
+    "setupConnecting": {
+        "message": "Conectando…"
+    },
+    "setupConnect": {
+        "message": "Conectar"
+    },
+    "setupAccountTitle": {
+        "message": "Seu servidor está protegido"
+    },
+    "setupAccountHint": {
+        "message": "$server$ pede o usuário e a senha do Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Você está conectado"
+    },
+    "setupReadyHint": {
+        "message": "$server$ responde. Escolha como exibir seus torrents; você pode mudar depois.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Manter um backup on-line"
+    },
+    "setupKeepBackupHint": {
+        "message": "Suas configurações, incluindo a senha, serão salvas na conta do navegador para seus outros computadores."
+    },
+    "setupOpenList": {
+        "message": "Ver meus torrents"
+    },
+    "setupUnreachable": {
+        "message": "Nenhuma resposta neste endereço"
+    },
+    "setupUnreachableHint": {
+        "message": "Verifique o endereço e a porta, e se o Transmission está em execução."
+    },
+    "setupCertificateHint": {
+        "message": "Se o servidor usa um certificado próprio, abra antes este endereço em uma aba e aceite-o."
+    },
+    "setupDenied": {
+        "message": "O servidor recusa este computador"
+    },
+    "setupDeniedHint": {
+        "message": "No Transmission, adicione o endereço IP deste computador à lista de permissões do acesso remoto e tente de novo."
+    },
+    "setupHostRefused": {
+        "message": "O servidor recusa este nome"
+    },
+    "setupHostRefusedHint": {
+        "message": "Use o endereço IP dele ou adicione o nome à lista de hosts permitidos do Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Isto não é o Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "Algo responde neste endereço, mas não é o Transmission. Verifique a porta e o caminho."
+    },
+    "setupWrongAccount": {
+        "message": "Usuário ou senha incorretos"
+    },
+    "setupWrongAccountHint": {
+        "message": "Use os definidos no Transmission para o acesso remoto."
+    },
+    "setupBackupFailed": {
+        "message": "Não foi possível salvar o backup on-line. Você pode tentar de novo nas configurações."
     }
 }

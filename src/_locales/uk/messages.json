@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "Рейтинг"
     },
-    "OV_COL_AVAIL": {
-        "message": "Доступність"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "Дост."
-    },
     "OV_COL_LABEL": {
         "message": "Мітка"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "Неактивні"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "Без мітки"
     },
     "OV_FL_CHECKED": {
         "message": "Перевірено"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "Видалити .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "Видалити дані"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "Видалити .torrent + дані"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "Закрити"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "Ви впевнені, що хочете видалити вибраний торент?"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "Ви впевнені, що хочете видалити %d вибраних торентів?"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "Ви впевнені, що хочете видалити вибраний торент І всі завантажені дані?"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "Ви впевнені, що хочете видалити %d вибраних торентів І всі завантажені дані?"
-    },
-    "DLG_BTN_YES": {
-        "message": "Так"
-    },
-    "DLG_BTN_NO": {
-        "message": "Ні"
-    },
     "DLG_BTN_CANCEL": {
         "message": "Скасувати"
     },
     "DLG_BTN_APPLY": {
         "message": "Застосувати"
-    },
-    "DLG_BTN_OK": {
-        "message": "ОК"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "Вставте URL торента"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "Ім'я користувача"
@@ -239,20 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "Клієнт"
+    },
     "PRS_COL_PORT": {
         "message": "Порт"
-    },
-    "enterNewLabel": {
-        "message": "Введіть нову мітку для вибраного торента"
     },
     "defaultPath": {
         "message": "Типова тека"
     },
     "add": {
         "message": "Додати"
-    },
-    "available": {
-        "message": "Доступний"
     },
     "up": {
         "message": "Вгору"
@@ -272,11 +233,14 @@
     "fileSizeError": {
         "message": "Файл занадто великий"
     },
+    "privateRedirect": {
+        "message": "Посилання веде на адресу в приватній мережі, тому його не відкрито."
+    },
+    "backupTooBig": {
+        "message": "Ця резервна копія завелика для онлайн-сховища браузера. Попередню копію збережено."
+    },
     "addInTorrentClient": {
         "message": "Додати в Transmission"
-    },
-    "torrentFileExists": {
-        "message": "Торент-файл ймовірно вже існує!"
     },
     "currentDirectory": {
         "message": "Поточна тека"
@@ -429,7 +393,7 @@
         "message": "Колір значка іконки"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "Magnet-посилання"
     },
     "copy": {
         "message": "Копіювати"
@@ -451,12 +415,6 @@
     },
     "themeDark": {
         "message": "Темна"
-    },
-    "configureClient": {
-        "message": "Налаштувати Transmission"
-    },
-    "configureClientHint": {
-        "message": "Налаштуйте підключення до сервера Transmission для початку роботи."
     },
     "openOptions": {
         "message": "Відкрити налаштування"
@@ -668,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Трекери"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "Ліміти роздачі"
-    },
     "DT_COMMENT": {
         "message": "Коментар"
     },
@@ -695,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Вебсіди"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "Рівень"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "Сіди"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "Піри"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "Статус"
     },
     "DT_TRACKER_LIST": {
         "message": "Список трекерів"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "Один URL на рядок, порожній рядок між рівнями"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "Режим рейтингу роздачі"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "Ліміт рейтингу роздачі"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "Режим роздачі при бездіяльності"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "Ліміт бездіяльності (хв)"
     },
     "DT_USE_GLOBAL": {
         "message": "Використовувати глобальні налаштування"
@@ -736,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "Без обмежень"
-    },
-    "DT_APPLY": {
-        "message": "Застосувати"
     },
     "OV_COL_ACTIVITY": {
         "message": "Остання активність"
@@ -787,15 +715,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "Ліміт віддачі"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "Дотримуватися лімітів сесії"
-    },
-    "DT_ENABLED": {
-        "message": "Увімкнено"
-    },
-    "DT_DISABLED": {
-        "message": "Вимкнено"
     },
     "DT_ETA_IDLE": {
         "message": "Тайм-аут бездіяльності"
@@ -884,9 +803,6 @@
     },
     "defaultTrackers": {
         "message": "Трекери за замовчуванням"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "Пропускна здатність"
     },
     "DT_PEER_LIMIT": {
         "message": "Максимум учасників"
@@ -1560,5 +1476,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "Один раз для кожного порога"
+    },
+    "torrentAddress": {
+        "message": "Адреса торент-файлу або magnet-посилання"
+    },
+    "labelsHint": {
+        "message": "Через кому"
+    },
+    "removeOne": {
+        "message": "Видалити торент?"
+    },
+    "removeMany": {
+        "message": "Видалити торенти?"
+    },
+    "removeDataOne": {
+        "message": "Видалити торент і його файли?"
+    },
+    "removeDataMany": {
+        "message": "Видалити торенти та їхні файли?"
+    },
+    "removeKeepsData": {
+        "message": "Завантажені файли залишаться на сервері."
+    },
+    "removeErasesData": {
+        "message": "Усі завантажені дані буде видалено із сервера."
+    },
+    "folder": {
+        "message": "Папка"
+    },
+    "groupTransfer": {
+        "message": "Обмін"
+    },
+    "groupDates": {
+        "message": "Дати"
+    },
+    "groupContent": {
+        "message": "Вміст"
+    },
+    "groupSpeed": {
+        "message": "Швидкість і з'єднання"
+    },
+    "partOf": {
+        "message": "$part$ з $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "До завантаження"
+    },
+    "noMatchingFiles": {
+        "message": "Немає відповідних файлів"
+    },
+    "mixedPriority": {
+        "message": "Різний"
+    },
+    "setupBackupTitle": {
+        "message": "Відновити ваші налаштування?"
+    },
+    "setupBackupHint": {
+        "message": "У браузері є онлайн-копія налаштувань цього розширення. Ви можете продовжити з того ж місця."
+    },
+    "setupBackupServer": {
+        "message": "Ваш сервер з іменем користувача та паролем"
+    },
+    "setupBackupPrefs": {
+        "message": "Ваші вподобання"
+    },
+    "setupBackupPrefsHint": {
+        "message": "Вигляд, сповіщення, контекстне меню та теки"
+    },
+    "setupManual": {
+        "message": "Налаштувати вручну"
+    },
+    "setupStepBackup": {
+        "message": "Ваша копія"
+    },
+    "setupStepAddress": {
+        "message": "Адреса"
+    },
+    "setupStepReady": {
+        "message": "Готово"
+    },
+    "setupAddressTitle": {
+        "message": "Де ваш сервер?"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission має бути запущений, а віддалений доступ увімкнений."
+    },
+    "setupAddressLabel": {
+        "message": "Адреса Transmission"
+    },
+    "setupAddressHint": {
+        "message": "Вставте адресу, за якою ви відкриваєте Transmission у браузері. Порт і шлях визначаться самі."
+    },
+    "setupContinue": {
+        "message": "Продовжити"
+    },
+    "setupBack": {
+        "message": "Назад"
+    },
+    "setupConnecting": {
+        "message": "Підключення…"
+    },
+    "setupConnect": {
+        "message": "Підключитися"
+    },
+    "setupAccountTitle": {
+        "message": "Ваш сервер захищений"
+    },
+    "setupAccountHint": {
+        "message": "$server$ запитує ім'я користувача та пароль Transmission.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "Підключено"
+    },
+    "setupReadyHint": {
+        "message": "$server$ відповідає. Виберіть, як показувати торенти. Це можна змінити пізніше.",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "Зберігати онлайн-копію"
+    },
+    "setupKeepBackupHint": {
+        "message": "Ваші налаштування разом із паролем збережуться в обліковому записі браузера для інших ваших комп'ютерів."
+    },
+    "setupOpenList": {
+        "message": "Показати мої торенти"
+    },
+    "setupUnreachable": {
+        "message": "Немає відповіді за цією адресою"
+    },
+    "setupUnreachableHint": {
+        "message": "Перевірте адресу та порт, а також чи запущений Transmission."
+    },
+    "setupCertificateHint": {
+        "message": "Якщо сервер має власний сертифікат, спершу відкрийте цю адресу у вкладці та прийміть його."
+    },
+    "setupDenied": {
+        "message": "Сервер відхиляє цей комп'ютер"
+    },
+    "setupDeniedHint": {
+        "message": "У Transmission додайте IP-адресу цього комп'ютера до білого списку віддаленого доступу та спробуйте ще раз."
+    },
+    "setupHostRefused": {
+        "message": "Сервер відхиляє це ім'я"
+    },
+    "setupHostRefusedHint": {
+        "message": "Використайте IP-адресу сервера або додайте ім'я до білого списку хостів Transmission."
+    },
+    "setupNotTransmission": {
+        "message": "Це не Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "За цією адресою щось відповідає, але це не Transmission. Перевірте порт і шлях."
+    },
+    "setupWrongAccount": {
+        "message": "Неправильне ім'я користувача або пароль"
+    },
+    "setupWrongAccountHint": {
+        "message": "Використайте дані, задані в Transmission для віддаленого доступу."
+    },
+    "setupBackupFailed": {
+        "message": "Не вдалося зберегти онлайн-копію. Ви можете спробувати ще раз у налаштуваннях."
     }
 }

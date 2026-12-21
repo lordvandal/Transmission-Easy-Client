@@ -28,6 +28,7 @@ vi.mock('../../stores/RootStore', () => ({
 vi.mock('../../components/menu/Menu', () => ({ default: () => <div /> }));
 vi.mock('../../components/table/TorrentListTable', () => ({ default: () => <div /> }));
 vi.mock('../../components/table/FileListTable', () => ({ default: () => <div /> }));
+vi.mock('../FirstRun/FirstRun', () => ({ default: () => <div>first run</div> }));
 vi.mock('../../components/Footer', () => ({ default: () => <div /> }));
 vi.mock('../../components/Interval', () => ({ default: () => <div /> }));
 vi.mock('../../components/VisiblePage', () => ({ default: () => <div /> }));
@@ -115,6 +116,18 @@ beforeEach(() => {
 });
 
 describe('shortcuts — when they stand down', () => {
+  it('stays quiet during the first connection, which has no list yet', async () => {
+    await draw({
+      isPopup: true,
+      config: { setPopupMode: vi.fn(), theme: 'system', hostname: '' },
+    });
+    expect(document.body.textContent).toContain('first run');
+    await press('u', { ctrlKey: true });
+    await press('r');
+    expect(root.createDialog).not.toHaveBeenCalled();
+    expect(root.setRefreshing).not.toHaveBeenCalled();
+  });
+
   it('stays quiet while the user is typing', async () => {
     await draw({ torrentList: { selectedIds: [1], toggleSelectAll: vi.fn() } });
     const field = document.createElement('input');
@@ -162,6 +175,29 @@ describe('shortcuts — when they stand down', () => {
     await press('Enter', { target: button });
 
     expect((root.client as ReturnType<typeof client>).torrentsStop).not.toHaveBeenCalled();
+  });
+
+  it('leaves Enter to a context menu item', async () => {
+    // "Verify" chosen with Enter also stopped the torrent it was verifying
+    await draw({ torrentList: { selectedIds: [1], toggleSelectAll: vi.fn() } });
+    const item = document.createElement('div');
+    item.setAttribute('role', 'menuitemcheckbox');
+    document.body.appendChild(item);
+
+    await press('Enter', { target: item });
+
+    expect((root.client as ReturnType<typeof client>).torrentsStop).not.toHaveBeenCalled();
+  });
+
+  it('leaves alone a key something else already handled', async () => {
+    await draw({ torrentList: { selectedIds: [1], toggleSelectAll: vi.fn() } });
+    const event = new KeyboardEvent('keydown', { key: 'Delete', bubbles: true, cancelable: true });
+    event.preventDefault();
+    await act(async () => {
+      document.body.dispatchEvent(event);
+    });
+
+    expect(root.createDialog).not.toHaveBeenCalled();
   });
 });
 

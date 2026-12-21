@@ -88,10 +88,6 @@ function transformManifest(manifest, browser, options = {}) {
       // It is attached to every GitHub release by firefox-release.yml.
       update_url: UPDATE_URL,
     },
-    // Android got data_collection_permissions two releases later
-    gecko_android: {
-      strict_min_version: '142.0',
-    },
   };
 
   // Left out, Firefox applies its own MV3 policy, which adds

@@ -86,6 +86,7 @@ export interface TrackerStat {
   seederCount: number;
   leecherCount: number;
   lastAnnounceResult: string;
+  lastAnnounceSucceeded: boolean;
   isBackup: boolean;
   /** How many peers finished the torrent; -1 when the tracker does not say */
   downloadCount: number;
@@ -265,6 +266,8 @@ interface TorrentServiceOptions {
   getShowNotifications: () => boolean;
   /** Whether any visible column needs the (very heavy) trackerStats field */
   getNeedsTrackerStats?: () => boolean;
+  /** True once another server took over: its list must not land in that one's store */
+  isRetired?: () => boolean;
 }
 
 class TorrentService {
@@ -273,6 +276,7 @@ class TorrentService {
   private notifier: TorrentNotifier;
   private getShowNotifications: () => boolean;
   private getNeedsTrackerStats: () => boolean;
+  private isRetired: () => boolean;
   private torrentsResponseTime: number;
   /**
    * Whether THIS instance has applied a full list since the daemon session
@@ -298,6 +302,7 @@ class TorrentService {
     this.notifier = options.notifier;
     this.getShowNotifications = options.getShowNotifications;
     this.getNeedsTrackerStats = options.getNeedsTrackerStats ?? (() => false);
+    this.isRetired = options.isRetired ?? (() => false);
     this.torrentsResponseTime = 0;
 
     // The recently-active window used to be restored from session storage
@@ -476,7 +481,7 @@ class TorrentService {
       const nextStatePromise = this._notifiedStatePromise.then((previousState) => {
         // A response older than one already applied carries a pre-action view
         // of the list: applying it would undo what the user just did
-        if (requestSeq < this._lastAppliedSeq) {
+        if (requestSeq < this._lastAppliedSeq || this.isRetired()) {
           return previousState;
         }
         this._lastAppliedSeq = requestSeq;
@@ -787,7 +792,13 @@ class TorrentService {
         )
           .catch((err): TorrentSource => {
             const { code } = err as { code?: string };
-            if (code === 'FILE_SIZE_EXCEEDED' || isNotTorrentAnswer(err)) {
+            // Refused here, the daemon must not be sent to fetch it either: it
+            // would follow the same redirect, from inside its own network
+            if (
+              code === 'FILE_SIZE_EXCEEDED' ||
+              code === 'PRIVATE_REDIRECT' ||
+              isNotTorrentAnswer(err)
+            ) {
               this.notifier.torrentErrorNotify(describeTorrentError(err));
               throw err;
             }
@@ -919,6 +930,7 @@ class TorrentService {
           seederCount: number;
           leecherCount: number;
           lastAnnounceResult: string;
+          lastAnnounceSucceeded?: boolean;
           isBackup: boolean;
           downloadCount?: number;
           hasAnnounced?: boolean;
@@ -985,6 +997,7 @@ class TorrentService {
             seederCount: ts.seederCount,
             leecherCount: ts.leecherCount,
             lastAnnounceResult: ts.lastAnnounceResult || '',
+            lastAnnounceSucceeded: ts.lastAnnounceSucceeded ?? false,
             isBackup: ts.isBackup,
             downloadCount: ts.downloadCount ?? -1,
             lastAnnounceTime: ts.hasAnnounced ? (ts.lastAnnounceTime ?? 0) : 0,

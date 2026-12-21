@@ -1,12 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import getLogger from '../../../tools/getLogger';
 import { storageGet, storageSet } from '../../../tools/chromeStorage';
-import { migrateConfig } from '../../../tools/loadConfig';
-import {
-  BACKUP_EXCLUDE_KEYS,
-  getConnectionChanges,
-  sanitizeRestoreConfig,
-} from '../../../stores/backupSanitize';
+import { parseBackup, readBackup } from '../../../stores/backupText';
+import { getConnectionChanges } from '../../../stores/backupSanitize';
 import {
   saveCloudBackup,
   loadCloudBackup,
@@ -34,22 +30,53 @@ interface Report {
   bad?: boolean;
 }
 
-/** The outcome shown beside a panel's buttons; a success fades, an error stays */
-function useReport() {
-  const [report, setReport] = useState<Report | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const show = useCallback((next: Report | null, fades = false) => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = fades ? setTimeout(() => setReport(null), DONE_MS) : null;
-    setReport(next);
+/**
+ * Kept outside the panels: a restore that changes the language remounts the
+ * page under them, and the outcome of that restore must still be read
+ */
+const reports = new Map<string, Report | null>();
+const fades = new Map<string, ReturnType<typeof setTimeout>>();
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+let mounted = 0;
+/** Leaving the section forgets them; a remount puts the panels back at once */
+const useReportsKept = () =>
+  useEffect(() => {
+    mounted++;
+    return () => {
+      mounted--;
+      queueMicrotask(() => {
+        if (mounted) return;
+        fades.forEach((timer) => clearTimeout(timer));
+        fades.clear();
+        reports.clear();
+      });
+    };
   }, []);
+const keep = (name: string, report: Report | null) => {
+  reports.set(name, report);
+  listeners.forEach((listener) => listener());
+};
 
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
+/** The outcome shown beside a panel's buttons; a success fades, an error stays */
+function useReport(name: string) {
+  const report = useSyncExternalStore(subscribe, () => reports.get(name) ?? null);
+
+  const show = useCallback(
+    (next: Report | null, fading = false) => {
+      clearTimeout(fades.get(name));
+      fades.delete(name);
+      if (fading)
+        fades.set(
+          name,
+          setTimeout(() => keep(name, null), DONE_MS)
+        );
+      keep(name, next);
     },
-    []
+    [name]
   );
 
   const done = useCallback(() => show({ text: '✓' }, true), [show]);
@@ -66,47 +93,19 @@ const ReportLine = ({ report }: { report: Report | null }) => (
   </span>
 );
 
-interface StorageData {
-  configVersion?: number;
-  [key: string]: unknown;
-}
-
-/** What is in storage, without the local-only keys a backup must not carry */
-async function readConfig(): Promise<string> {
-  const raw: StorageData = await storageGet(null);
-  for (const key of Object.keys(raw)) {
-    // Background bookkeeping is '_'-prefixed and can be large: the
-    // completion-notify record holds every torrent hash on the server
-    if (BACKUP_EXCLUDE_KEYS.includes(key) || key.startsWith('_')) delete raw[key];
-  }
-  return JSON.stringify(raw, null, 2);
-}
-
-/** A backup as typed or pasted, down to the keys that may enter storage */
-function parseBackup(text: string) {
-  const parsed = JSON.parse(text);
-  // Older backups may still hold the local-only keys
-  for (const key of BACKUP_EXCLUDE_KEYS) delete parsed[key];
-  const config: StorageData = { configVersion: 1, ...parsed };
-  if (config.configVersion !== 2) {
-    config.configVersion = 2;
-    migrateConfig(config as Record<string, unknown>, config as Record<string, unknown>);
-  }
-  return sanitizeRestoreConfig(config as Record<string, unknown>);
-}
-
 const BackupPanels = () => {
   const [config, setConfig] = useState('');
   const [backup, setBackup] = useState('');
   const [busy, setBusy] = useState(false);
   const [hasCloud, setHasCloud] = useState(false);
-  const save = useReport();
-  const restore = useReport();
+  useReportsKept();
+  const save = useReport('save');
+  const restore = useReport('restore');
   const { fail: failSave } = save;
 
   const loadConfig = useCallback(async () => {
     try {
-      setConfig(await readConfig());
+      setConfig(await readBackup());
     } catch (err) {
       failSave(err);
     }
@@ -131,6 +130,9 @@ const BackupPanels = () => {
 
   const saveToCloud = () =>
     run(async () => {
+      // Edited by hand, the text may no longer read: it must not replace
+      // the copy online that does
+      parseBackup(config);
       await saveCloudBackup(config);
       setHasCloud(true);
       save.done();

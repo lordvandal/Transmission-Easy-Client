@@ -68,12 +68,6 @@
     "OV_COL_SHARED": {
         "message": "分享率"
     },
-    "OV_COL_AVAIL": {
-        "message": "可用性"
-    },
-    "OV_COL_AVAIL_SHORT": {
-        "message": "可用"
-    },
     "OV_COL_LABEL": {
         "message": "標籤"
     },
@@ -112,9 +106,6 @@
     },
     "OV_CAT_INACTIVE": {
         "message": "非活動"
-    },
-    "OV_CAT_NOLABEL": {
-        "message": "無標籤"
     },
     "OV_FL_CHECKED": {
         "message": "已檢查"
@@ -173,9 +164,6 @@
     "ML_DELETE_TORRENT": {
         "message": "刪除 .torrent"
     },
-    "ML_DELETE_DATA": {
-        "message": "刪除資料"
-    },
     "ML_DELETE_DATATORRENT": {
         "message": "刪除 .torrent + 資料"
     },
@@ -200,35 +188,11 @@
     "DLG_BTN_CLOSE": {
         "message": "關閉"
     },
-    "OV_CONFIRM_DELETE_ONE": {
-        "message": "確定要移除所選的種子嗎？"
-    },
-    "OV_CONFIRM_DELETE_MULTIPLE": {
-        "message": "確定要移除 %d 個所選的種子嗎？"
-    },
-    "OV_CONFIRM_DELETE_DATA_ONE": {
-        "message": "確定要移除所選的種子並刪除所有已下載的資料嗎？"
-    },
-    "OV_CONFIRM_DELETE_DATA_MULTIPLE": {
-        "message": "確定要移除 %d 個所選的種子並刪除所有已下載的資料嗎？"
-    },
-    "DLG_BTN_YES": {
-        "message": "是"
-    },
-    "DLG_BTN_NO": {
-        "message": "否"
-    },
     "DLG_BTN_CANCEL": {
         "message": "取消"
     },
     "DLG_BTN_APPLY": {
         "message": "套用"
-    },
-    "DLG_BTN_OK": {
-        "message": "確定"
-    },
-    "Paste_a_torrent_URL": {
-        "message": "貼上種子網址"
     },
     "DLG_SETTINGS_4_CONN_16": {
         "message": "使用者名稱"
@@ -239,20 +203,17 @@
     "PRS_COL_IP": {
         "message": "IP/Host"
     },
+    "PRS_COL_CLIENT": {
+        "message": "用戶端"
+    },
     "PRS_COL_PORT": {
         "message": "連接埠"
-    },
-    "enterNewLabel": {
-        "message": "輸入所選種子的新標籤"
     },
     "defaultPath": {
         "message": "預設目錄"
     },
     "add": {
         "message": "新增"
-    },
-    "available": {
-        "message": "可連線"
     },
     "up": {
         "message": "上移"
@@ -272,11 +233,14 @@
     "fileSizeError": {
         "message": "檔案太大"
     },
+    "privateRedirect": {
+        "message": "此連結指向私人網路中的位址，因此未開啟。"
+    },
+    "backupTooBig": {
+        "message": "此備份太大，瀏覽器的線上儲存空間放不下。已保留原有的備份。"
+    },
     "addInTorrentClient": {
         "message": "新增至 Transmission"
-    },
-    "torrentFileExists": {
-        "message": "種子檔案可能已存在！"
     },
     "currentDirectory": {
         "message": "目前目錄"
@@ -429,7 +393,7 @@
         "message": "圖示徽章顏色"
     },
     "magnetUri": {
-        "message": "Magnet-URI"
+        "message": "磁力連結"
     },
     "copy": {
         "message": "複製"
@@ -451,12 +415,6 @@
     },
     "themeDark": {
         "message": "深色"
-    },
-    "configureClient": {
-        "message": "設定 Transmission"
-    },
-    "configureClientHint": {
-        "message": "請設定您的 Transmission 伺服器連線以開始使用。"
     },
     "openOptions": {
         "message": "開啟設定"
@@ -668,9 +626,6 @@
     "DT_TAB_TRACKERS": {
         "message": "Tracker"
     },
-    "DT_TAB_SEED_LIMITS": {
-        "message": "做種限制"
-    },
     "DT_COMMENT": {
         "message": "備註"
     },
@@ -695,38 +650,14 @@
     "DT_WEBSEEDS": {
         "message": "Web 種子"
     },
-    "DT_TRACKER_URL": {
-        "message": "URL"
-    },
     "DT_TRACKER_TIER": {
         "message": "層級"
-    },
-    "DT_TRACKER_SEEDS": {
-        "message": "種子"
-    },
-    "DT_TRACKER_PEERS": {
-        "message": "節點"
-    },
-    "DT_TRACKER_STATUS": {
-        "message": "狀態"
     },
     "DT_TRACKER_LIST": {
         "message": "Tracker 清單"
     },
     "DT_TRACKER_LIST_HELP": {
         "message": "每行一個 URL，層級之間以空行分隔"
-    },
-    "DT_SEED_RATIO_MODE": {
-        "message": "分享率模式"
-    },
-    "DT_SEED_RATIO_LIMIT": {
-        "message": "分享率限制"
-    },
-    "DT_SEED_IDLE_MODE": {
-        "message": "閒置做種模式"
-    },
-    "DT_SEED_IDLE_LIMIT": {
-        "message": "閒置做種限制（分鐘）"
     },
     "DT_USE_GLOBAL": {
         "message": "使用全域設定"
@@ -736,9 +667,6 @@
     },
     "DT_UNLIMITED": {
         "message": "無限制"
-    },
-    "DT_APPLY": {
-        "message": "套用"
     },
     "OV_COL_ACTIVITY": {
         "message": "最後活動"
@@ -787,15 +715,6 @@
     },
     "DT_UPLOAD_LIMIT": {
         "message": "上傳限制"
-    },
-    "DT_HONORS_SESSION_LIMITS": {
-        "message": "遵循全域限制"
-    },
-    "DT_ENABLED": {
-        "message": "已啟用"
-    },
-    "DT_DISABLED": {
-        "message": "已停用"
     },
     "DT_ETA_IDLE": {
         "message": "閒置逾時"
@@ -884,9 +803,6 @@
     },
     "defaultTrackers": {
         "message": "預設 Tracker"
-    },
-    "DT_TAB_BANDWIDTH": {
-        "message": "頻寬"
     },
     "DT_PEER_LIMIT": {
         "message": "最大連線數"
@@ -1560,5 +1476,182 @@
     },
     "diskSpaceNotificationHint": {
         "message": "每個門檻通知一次"
+    },
+    "torrentAddress": {
+        "message": "種子檔案網址或磁力連結"
+    },
+    "labelsHint": {
+        "message": "以逗號分隔"
+    },
+    "removeOne": {
+        "message": "移除此種子？"
+    },
+    "removeMany": {
+        "message": "移除這些種子？"
+    },
+    "removeDataOne": {
+        "message": "移除此種子及其檔案？"
+    },
+    "removeDataMany": {
+        "message": "移除這些種子及其檔案？"
+    },
+    "removeKeepsData": {
+        "message": "已下載的檔案會保留在伺服器上。"
+    },
+    "removeErasesData": {
+        "message": "所有已下載的資料都會從伺服器刪除。"
+    },
+    "folder": {
+        "message": "資料夾"
+    },
+    "groupTransfer": {
+        "message": "傳輸"
+    },
+    "groupDates": {
+        "message": "日期"
+    },
+    "groupContent": {
+        "message": "內容"
+    },
+    "groupSpeed": {
+        "message": "速度與連線"
+    },
+    "partOf": {
+        "message": "$part$ / $whole$",
+        "placeholders": {
+            "part": {
+                "content": "$1"
+            },
+            "whole": {
+                "content": "$2"
+            }
+        }
+    },
+    "toDownload": {
+        "message": "待下載"
+    },
+    "noMatchingFiles": {
+        "message": "沒有符合的檔案"
+    },
+    "mixedPriority": {
+        "message": "混合"
+    },
+    "setupBackupTitle": {
+        "message": "要還原您的設定嗎？"
+    },
+    "setupBackupHint": {
+        "message": "瀏覽器中保存著此擴充功能的線上備份。您可以從上次的狀態繼續使用。"
+    },
+    "setupBackupServer": {
+        "message": "您的伺服器，包括使用者名稱和密碼"
+    },
+    "setupBackupPrefs": {
+        "message": "您的偏好"
+    },
+    "setupBackupPrefsHint": {
+        "message": "顯示、通知、右鍵選單和資料夾"
+    },
+    "setupManual": {
+        "message": "手動設定"
+    },
+    "setupStepBackup": {
+        "message": "您的備份"
+    },
+    "setupStepAddress": {
+        "message": "位址"
+    },
+    "setupStepReady": {
+        "message": "完成"
+    },
+    "setupAddressTitle": {
+        "message": "您的伺服器在哪裡？"
+    },
+    "setupAddressIntro": {
+        "message": "Transmission 必須正在執行，並已開啟遠端存取。"
+    },
+    "setupAddressLabel": {
+        "message": "Transmission 位址"
+    },
+    "setupAddressHint": {
+        "message": "貼上您在瀏覽器中開啟 Transmission 時使用的位址。連接埠和路徑會自動辨識。"
+    },
+    "setupContinue": {
+        "message": "繼續"
+    },
+    "setupBack": {
+        "message": "返回"
+    },
+    "setupConnecting": {
+        "message": "正在連線…"
+    },
+    "setupConnect": {
+        "message": "連線"
+    },
+    "setupAccountTitle": {
+        "message": "您的伺服器受到保護"
+    },
+    "setupAccountHint": {
+        "message": "$server$ 需要 Transmission 的使用者名稱和密碼。",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupReadyTitle": {
+        "message": "已連線"
+    },
+    "setupReadyHint": {
+        "message": "$server$ 有回應。請選擇種子的顯示方式，之後可以變更。",
+        "placeholders": {
+            "server": {
+                "content": "$1"
+            }
+        }
+    },
+    "setupKeepBackup": {
+        "message": "保留線上備份"
+    },
+    "setupKeepBackupHint": {
+        "message": "您的設定（包括密碼）將儲存在瀏覽器帳戶中，供您的其他電腦使用。"
+    },
+    "setupOpenList": {
+        "message": "檢視我的種子"
+    },
+    "setupUnreachable": {
+        "message": "此位址沒有回應"
+    },
+    "setupUnreachableHint": {
+        "message": "請檢查位址和連接埠，並確認 Transmission 正在執行。"
+    },
+    "setupCertificateHint": {
+        "message": "如果伺服器使用自己的憑證，請先在分頁中開啟此位址並接受憑證。"
+    },
+    "setupDenied": {
+        "message": "伺服器拒絕了這部電腦"
+    },
+    "setupDeniedHint": {
+        "message": "請在 Transmission 中將這部電腦的 IP 位址加入遠端存取白名單，然後重試。"
+    },
+    "setupHostRefused": {
+        "message": "伺服器拒絕了此名稱"
+    },
+    "setupHostRefusedHint": {
+        "message": "請改用它的 IP 位址，或將此名稱加入 Transmission 的主機白名單。"
+    },
+    "setupNotTransmission": {
+        "message": "這不是 Transmission"
+    },
+    "setupNotTransmissionHint": {
+        "message": "此位址有回應，但不是 Transmission。請檢查連接埠和路徑。"
+    },
+    "setupWrongAccount": {
+        "message": "使用者名稱或密碼錯誤"
+    },
+    "setupWrongAccountHint": {
+        "message": "請使用在 Transmission 中為遠端存取設定的使用者名稱和密碼。"
+    },
+    "setupBackupFailed": {
+        "message": "無法儲存線上備份。您可以在設定中重試。"
     }
 }
