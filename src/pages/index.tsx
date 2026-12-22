@@ -1,4 +1,3 @@
-import 'rc-select/assets/index.css';
 import '../assets/css/stylesheet.scss';
 import React, { Fragment, useEffect, useCallback, useState, type ReactNode } from 'react';
 import Menu from '../components/menu/Menu';
@@ -258,7 +257,9 @@ const Index = observer(() => {
           logger.error('onIntervalFire updateSettings error', err);
         });
       }
-      rootStore.client.updateTorrentList(isInit).catch((err) => {
+      // Not a forced refresh when the page opens: the background asks for the
+      // whole list by itself unless the one it holds is under a minute old
+      rootStore.client.updateTorrentList().catch((err) => {
         logger.error('onIntervalFire updateTorrentList error', err);
       });
     },

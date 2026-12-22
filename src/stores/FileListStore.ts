@@ -1,11 +1,12 @@
 import type { Instance } from 'mobx-state-tree';
-import { flow, getRoot, isAlive, resolveIdentifier, types, cast } from 'mobx-state-tree';
+import { flow, getRoot, isAlive, types, cast } from 'mobx-state-tree';
 import getLogger from '../tools/getLogger';
 import ListSelectStore from './ListSelectStore';
-import type { IFileStore } from './FileStore';
+import type { FileData, IFileStore } from './FileStore';
 import FileStore from './FileStore';
+import type { FileStates } from '../bg/FileService';
+import hasSameValues from '../tools/hasSameValues';
 import type { ITorrentStore } from './TorrentStore';
-import TorrentStore from './TorrentStore';
 import { formatBytes } from '../tools/format';
 import { createColumnSorter, fileColumnMap } from '../tools/sortByColumn';
 import searchNormalize from '../tools/searchNormalize';
@@ -14,15 +15,10 @@ import { buildFileTree, fileTreeRows } from '../tools/fileTree';
 
 const logger = getLogger('FileListStore');
 
-const sortFiles = createColumnSorter(fileColumnMap);
+/** How long the names are kept: another program may rename a file meanwhile */
+const NAMES_MAX_AGE = 60_000;
 
-interface FileData {
-  name: string;
-  shortName: string;
-  size: number;
-  downloaded: number;
-  priority: number;
-}
+const sortFiles = createColumnSorter(fileColumnMap);
 
 const FileListStore = types
   .compose(
@@ -48,11 +44,20 @@ const FileListStore = types
       selectedIds: types.array(types.string),
     })
   )
+  .volatile(() => ({
+    /** When the whole list was last received; 0 asks for it again */
+    namesAt: 0,
+  }))
   .actions((self) => {
     return {
       fetchFiles: flow(function* () {
-        if (self.state === 'pending') return;
+        if (self.state === 'pending') {
+          // What is on its way may be older than what one wants to see
+          self.namesAt = 0;
+          return;
+        }
         self.state = 'pending';
+        self.namesAt = Date.now();
         try {
           const rootStore = getRoot<{
             client: {
@@ -63,12 +68,62 @@ const FileListStore = types
           const { dir, files } = setFilesShortName(_files);
           if (isAlive(self)) {
             self.directory = dir;
-            self.files = cast(files);
+            // Refreshed every second: a file that did not move keeps its row
+            const known = self.files.slice();
+            self.files = cast(
+              files.map((file, i) => (known[i] && hasSameValues(known[i], file) ? known[i] : file))
+            );
             self.isLoading = false;
             self.state = 'done';
           }
         } catch (err) {
           logger.error('fetchFiles error', err);
+          if (isAlive(self)) {
+            self.state = 'error';
+            self.namesAt = 0;
+          }
+        }
+      }),
+    };
+  })
+  .actions((self) => {
+    return {
+      /** The refresh of every second: what moved, without the names */
+      refreshFiles: flow(function* () {
+        if (self.state === 'pending') return;
+        if (Date.now() - self.namesAt >= NAMES_MAX_AGE) {
+          yield self.fetchFiles();
+          return;
+        }
+        self.state = 'pending';
+        try {
+          const rootStore = getRoot<{
+            client: { getTorrentFileStates: (id: number) => Promise<FileStates> };
+          }>(self);
+          const states: FileStates = yield rootStore.client.getTorrentFileStates(self.id);
+          if (!isAlive(self)) return;
+          self.state = 'done';
+          // Not the files that are listed: a magnet has just received its own
+          if (states.downloaded.length !== self.files.length) {
+            yield self.fetchFiles();
+            return;
+          }
+          self.files.slice().forEach((file, i) => {
+            const downloaded = states.downloaded[i];
+            const priority = states.priority[i];
+            const wanted = states.wanted[i];
+            if (
+              file.downloaded === downloaded &&
+              file.priority === priority &&
+              file.wanted === wanted
+            ) {
+              return;
+            }
+            const { name, shortName, size } = file;
+            self.files[i] = cast({ name, shortName, size, downloaded, priority, wanted });
+          });
+        } catch (err) {
+          logger.error('refreshFiles error', err);
           if (isAlive(self)) {
             self.state = 'error';
           }
@@ -90,7 +145,8 @@ const FileListStore = types
   .views((self) => {
     return {
       get torrent(): ITorrentStore | undefined {
-        const torrent = resolveIdentifier(TorrentStore, self, self.id);
+        const { client } = getRoot<{ client?: { torrents: Map<number, ITorrentStore> } }>(self);
+        const torrent = client?.torrents.get(self.id);
         // After a daemon restart the id can belong to a DIFFERENT torrent. The
         // list then showed that one's files under the old selection, and
         // priority / wanted changes landed on it. Treat it as gone, which

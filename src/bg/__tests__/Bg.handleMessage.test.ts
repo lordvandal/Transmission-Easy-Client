@@ -48,6 +48,7 @@ const CLIENT_METHODS = [
   'sendFiles',
   'getFreeSpace',
   'getFileList',
+  'getFileStates',
   'getPeers',
   'setPriority',
   'rename',
@@ -337,6 +338,14 @@ describe('Bg.handleMessage — torrent detail / 4.x actions', () => {
 
     await dispatch({ action: 'updateTorrentList' }).responded;
     expect(client.updateTorrents).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it('updateTorrentList keeps the raw answer of the server to itself', async () => {
+    client.updateTorrents.mockResolvedValueOnce({ arguments: { torrents: [{ id: 1 }] } });
+
+    expect(await dispatch({ action: 'updateTorrentList' }).responded).toEqual({
+      result: undefined,
+    });
   });
 });
 

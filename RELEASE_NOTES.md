@@ -4,7 +4,8 @@ The newest version comes first. A feature that needs a recent server says so in 
 
 | Version | Date |
 | --- | --- |
-| [4.0.0](#400) | December 2026 |
+| [4.0.1](#401) | Not released yet |
+| [4.0.0](#400) | December 21, 2026 |
 | [3.5.0](#350) | Not released on its own, included in 4.0.0 |
 | [3.4.0](#340) | August 22, 2026 |
 | [3.3.1](#331) | August 21, 2026 |
@@ -16,9 +17,18 @@ The newest version comes first. A feature that needs a recent server says so in 
 | [3.0.0](#300) | January 2026 |
 | [2.2.2](#222) | April 2021 |
 
+## 4.0.1
+
+_Not released yet_
+
+- Two libraries fewer: the list of filters and the menu of the settings are now drawn by the extension itself. They
+  look and work as before.
+- In Hebrew, the tick in the list of filters no longer touches the icon.
+- When the popup is short, the list of filters scrolls instead of going past its edge.
+
 ## 4.0.0
 
-_December 2026_
+_December 21, 2026_
 
 A guided first connection, a modern layout, a new settings page, and every window redone. If you
 come from 3.4.0, you also get all of [3.5.0](#350).
@@ -87,6 +97,11 @@ come from 3.4.0, you also get all of [3.5.0](#350).
 
 ### Changed in 4.0.0
 
+- Long lists open about four times faster and take far less memory: with 2,000 torrents, 8 MB instead of 47 MB in the
+  popup, and 4 MB instead of 42 MB in the background.
+- The list of files opens about five times faster on a torrent of thousands of files.
+- The popup is easier on old computers: keeping a list of thousands of files open takes about a third of the
+  processor time it did, and sorting a long list is about twice as fast.
 - Every window has a title, a close button and one main button, which is red when it deletes.
 - Giving a folder a priority on its row also resumes the files in it that were marked "Don't download".
 

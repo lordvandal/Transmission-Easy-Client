@@ -3,6 +3,7 @@ import type { TorrentId } from '../types';
 import splitByPart from '../tools/splitByPart';
 import { parseTransmissionResponse } from '../tools/safeJsonParse';
 import { FILE_PRIORITY_CHUNK_SIZE } from '../constants';
+import findTorrent from './findTorrent';
 import type TransmissionTransport from './TransmissionTransport';
 
 export interface NormalizedFile {
@@ -21,6 +22,20 @@ export interface NormalizedFile {
   wanted: boolean;
 }
 
+/** What moves in a list of files, by position: the names are not sent again */
+export interface FileStates {
+  downloaded: number[];
+  /** As in NormalizedFile */
+  priority: number[];
+  wanted: boolean[];
+}
+
+interface FileStat {
+  bytesCompleted: number;
+  wanted: boolean;
+  priority: number;
+}
+
 class FileService {
   private transport: TransmissionTransport;
 
@@ -28,42 +43,45 @@ class FileService {
     this.transport = transport;
   }
 
-  getFileList(id: TorrentId): Promise<NormalizedFile[]> {
-    return this.transport
-      .sendAction(
-        {
-          method: 'torrent-get',
-          arguments: {
-            fields: ['id', 'hashString', 'files', 'fileStats'],
-            ids: [id],
-          },
-        },
-        // File names are arbitrary bytes — repair-parse like the torrent list
-        parseTransmissionResponse
-      )
-      .then((response) => {
-        let files: NormalizedFile[] | null = null;
-        type TorrentFiles = {
-          id: number;
-          hashString?: string;
-          files: Array<{ name: string; length: number; bytesCompleted: number }>;
-          fileStats: Array<{ wanted: boolean; priority: number }>;
-        };
-        const torrents = (response.arguments as { torrents: TorrentFiles[] }).torrents;
-        torrents.some((torrent) => {
-          // Asked by hash: an id goes to another torrent once the daemon restarts
-          if (torrent.id === id || torrent.hashString === id) {
-            files = this.normalizeFiles(torrent);
-            return true;
-          }
-          return false;
-        });
+  async getFileList(id: TorrentId): Promise<NormalizedFile[]> {
+    return this.normalizeFiles(
+      await this.getTorrent<{
+        files: Array<{ name: string; length: number; bytesCompleted: number }>;
+        fileStats: FileStat[];
+      }>(id, ['files', 'fileStats'])
+    );
+  }
 
-        if (!files) {
-          throw new ErrorWithCode("Files don't received");
-        }
-        return files;
-      });
+  /**
+   * Asked every second while a list is open. The names are most of what a list
+   * weighs, for the daemon, the network and the popup, and they do not change.
+   */
+  async getFileStates(id: TorrentId): Promise<FileStates> {
+    const { fileStats } = await this.getTorrent<{ fileStats: FileStat[] }>(id, ['fileStats']);
+    return {
+      downloaded: fileStats.map((state) => state.bytesCompleted),
+      priority: fileStats.map((state) => state.priority + 2),
+      wanted: fileStats.map((state) => state.wanted),
+    };
+  }
+
+  private async getTorrent<T>(id: TorrentId, fields: string[]): Promise<T> {
+    const response = await this.transport.sendAction(
+      {
+        method: 'torrent-get',
+        arguments: { fields: ['id', 'hashString', ...fields], ids: [id] },
+      },
+      // File names are arbitrary bytes — repair-parse like the torrent list
+      parseTransmissionResponse
+    );
+    const { torrents } = response.arguments as {
+      torrents: Array<T & { id: number; hashString?: string }>;
+    };
+    const torrent = findTorrent(torrents, id);
+    if (!torrent) {
+      throw new ErrorWithCode("Files don't received");
+    }
+    return torrent;
   }
 
   /**
